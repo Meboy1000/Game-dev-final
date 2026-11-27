@@ -21,5 +21,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("moveforward"):
 		velocity += forward * thrust * delta
 		velocity.limit_length(maxspeed)
+	if Input.is_action_pressed("movebackward"):
+		velocity -= forward * thrust * delta
+		velocity.limit_length(maxspeed)
 	velocity = velocity.lerp(Vector3.ZERO, drag * delta)
 	move_and_slide()
