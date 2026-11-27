@@ -24,6 +24,6 @@ func _input(_event) -> void:
 				print("looking at the map")
 				var targpos = camera.position
 				targpos.z -= 3
-				global_position = targpos
+				position = targpos
 				rotation.y = 0
 				looking = true

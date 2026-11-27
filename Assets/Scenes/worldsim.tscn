@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://7mocj3iqrlgn"]
+
+[ext_resource type="Script" uid="uid://bj7rrf2yb537n" path="res://Assets/Scripts/scenedata.gd" id="1_l6tus"]
+[ext_resource type="Script" uid="uid://cdrysmwyr3ex2" path="res://Assets/Scripts/worldsim.gd" id="1_uq0r1"]
+[ext_resource type="Script" uid="uid://bmwxdpwsvih71" path="res://Assets/Scripts/dummyship.gd" id="3_dgtjj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qve38"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qve38"]
+
+[node name="Worldsim" type="Node3D" unique_id=1178754799 node_paths=PackedStringArray("dummyship")]
+script = ExtResource("1_uq0r1")
+dummyship = NodePath("ship")
+
+[node name="station" type="MeshInstance3D" parent="." unique_id=964498758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 0)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/signal.tscn"
+
+[node name="station2" type="MeshInstance3D" parent="." unique_id=1128309627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12532759, 0, -109.4493)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/signal.tscn"
+
+[node name="ship" type="CharacterBody3D" parent="." unique_id=826491139]
+script = ExtResource("3_dgtjj")
+
+[node name="ship" type="MeshInstance3D" parent="ship" unique_id=816361765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12532759, 0, 0.0822258)
+mesh = SubResource("CapsuleMesh_qve38")

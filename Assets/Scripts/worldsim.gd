@@ -1,0 +1,67 @@
+extends Node3D
+
+signal object_entered_range(id: String, scene_path: String)
+signal object_exited_range(id: String)
+signal positions_updated(relative_positions: Dictionary)
+
+@export var render_distance: float = 500.0
+@export var dummyship: Node3D
+# Simulated objects: { "asteroid_1": { "pos": Vector3(100, 0, -200), "scene": "res://asteroid.tscn" } }
+var world_objects: Dictionary = {}
+var active_ids: Array[String] = []
+var dummy_ship_pos: Vector3 = Vector3.ZERO
+var ship_velocity: Vector3 = Vector3.ZERO
+
+func _ready() -> void:
+	for child in get_children():
+		var name = child.name
+		if name == "ship":
+			continue
+		else:
+			if "scene" in child:
+				print(child.scene)
+				var data = {"pos": child.position, "scene": child.scene}
+				world_objects[name] = data
+
+func _physics_process(delta: float) -> void:
+	# 1. Move the dummy ship in world space
+	dummy_ship_pos = dummyship.position
+	
+	var relative_data: Dictionary = {}
+	
+	# 2. Check distances and calculate relative offsets
+	for id in world_objects:
+		var obj_pos: Vector3 = world_objects[id]["pos"]
+		var offset: Vector3 = obj_pos - dummy_ship_pos
+		var dist: float = offset.length()
+		
+		if dist <= render_distance:
+			# Load if not currently visible
+			if not active_ids.has(id):
+				active_ids.append(id)
+				object_entered_range.emit(id, world_objects[id]["scene"])
+			
+			# Store relative position for the visual scene
+			relative_data[id] = offset
+		else:
+			# Unload if out of range
+			if active_ids.has(id):
+				active_ids.erase(id)
+				object_exited_range.emit(id)
+				
+	# 3. Send updated coordinates to the visual scene
+	positions_updated.emit(relative_data)
+	
+func remove_object(id):
+	if id in world_objects:
+		world_objects.erase(id)
+		if active_ids.has(id):
+			active_ids.erase(id)
+			object_exited_range.emit(id)
+	pass
+
+
+
+
+	
+	

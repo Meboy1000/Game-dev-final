@@ -9,7 +9,7 @@ const MAX_ZOOM := 20.0
 const TARGET_GRID_PIXELS := 100.0
 
 var font := ThemeDB.fallback_font
-const LABEL_FONT_SIZE := 20
+const LABEL_FONT_SIZE := 30
 
 # Keep track of drawing states
 enum State { WAITING, DRAWING }
@@ -31,6 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			placed_circles.clear()
 			current_state = State.WAITING
 			queue_redraw()
+
 			
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -102,7 +103,7 @@ func world_to_screen(world_pos: Vector2) -> Vector2:
 
 func _draw():
 	# Black background
-	draw_rect(Rect2(Vector2.ZERO, size), Color.BLACK)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(.12,.12,.12,1))
 
 	var grid_step := get_grid_step()
 	var visible_top_left := screen_to_world(Vector2.ZERO)
@@ -273,3 +274,32 @@ func draw_circle_outline(
 		return
 
 	draw_arc(center, radius, 0.0, TAU, 64, color, width, true)
+	
+func draw_station_mark(
+	center: Vector2,
+	color: Color,
+	size: float
+) -> void:
+	# Position the circle head above the (0,0) tip
+	var circle_center := Vector2(0, -55 + 20)
+	
+	# Calculate tangent points so the triangle blends smoothly into the circle
+	var dist := 55 - 20
+	var angle := asin(clamp(20 / dist, -1.0, 1.0))
+	
+	var left_tangent := circle_center + Vector2(-cos(angle), sin(angle)) * 20
+	var right_tangent := circle_center + Vector2(cos(angle), sin(angle)) * 20
+	
+	# 1. Draw the pointed triangle base (tip at Vector2.ZERO)
+	var triangle_points := PackedVector2Array([
+		Vector2.ZERO,
+		left_tangent,
+		right_tangent
+	])
+	draw_colored_polygon(triangle_points, color)
+	
+	# 2. Draw the outer circular head
+	draw_circle(circle_center, 20, color)
+	
+	# 3. Draw the inner dot
+	draw_circle(circle_center, 20 * 0.4, color)

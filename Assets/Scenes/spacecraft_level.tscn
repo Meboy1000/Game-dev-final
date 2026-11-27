@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://brluewqj0k2x"]
 
-[ext_resource type="Script" uid="uid://dwvahsq2uw53t" path="res://Assets/Scenes/movething.gd" id="1_7oo5u"]
+[ext_resource type="Script" uid="uid://dwvahsq2uw53t" path="res://Assets/Scripts/movething.gd" id="1_7oo5u"]
+[ext_resource type="Script" uid="uid://drgueuyu4lxhj" path="res://Assets/Scripts/simulate.gd" id="1_ptljw"]
 [ext_resource type="Script" uid="uid://dtnapfrw1rlun" path="res://Assets/Scripts/camera.gd" id="2_lldlo"]
 [ext_resource type="Material" uid="uid://bwbl3qno5uho1" path="res://Assets/Materials/Glass.tres" id="2_uqtv2"]
 [ext_resource type="Script" uid="uid://d1qbve22k87d4" path="res://Assets/Scripts/screenmover.gd" id="3_7n8gn"]
@@ -3127,6 +3128,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sp6gy")
 
 [node name="SpacecraftLevel" type="Node3D" unique_id=1386038015]
+script = ExtResource("1_ptljw")
 
 [node name="spacecraft" type="Node3D" parent="." unique_id=1903717983]
 script = ExtResource("1_7oo5u")
@@ -3545,11 +3547,13 @@ mesh = SubResource("ArrayMesh_btlhc")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1236830788]
 anisotropic_filtering_level = 3
-size = Vector2i(1152, 648)
+size = Vector2i(1280, 720)
 
 [node name="MapUi" parent="SubViewport" unique_id=790279743 instance=ExtResource("4_6sw61")]
 
 [node name="SubViewport2" type="SubViewport" parent="." unique_id=1730824526]
-size = Vector2i(1152, 648)
+size = Vector2i(1280, 720)
 
 [node name="Radio" parent="SubViewport2" unique_id=129175664 instance=ExtResource("6_7oo5u")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=800547718]

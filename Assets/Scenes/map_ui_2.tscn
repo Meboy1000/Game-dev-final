@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://c70uf8jctdg3u"]
 
 [ext_resource type="Script" uid="uid://dgk5yhjywvwxr" path="res://Assets/Scripts/map_ui_2.gd" id="1_fpydp"]
+[ext_resource type="Shader" uid="uid://mqimbpyhdlxg" path="res://Assets/Materials/crt_shader.gdshader" id="2_ihm1d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ptljw"]
+shader = ExtResource("2_ihm1d")
+
+[sub_resource type="QuadMesh" id="QuadMesh_qve38"]
+size = Vector2(1920, 1080)
 
 [node name="MapUi" type="Control" unique_id=790279743]
 layout_mode = 3
@@ -12,3 +19,11 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_fpydp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=698051731]
+offset = Vector2(960, 540)
+transform = Transform2D(1, 0, 0, 1, 960, 540)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=1190964125]
+material = SubResource("ShaderMaterial_ptljw")
+mesh = SubResource("QuadMesh_qve38")
