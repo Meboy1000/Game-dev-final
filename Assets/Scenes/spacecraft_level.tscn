@@ -3545,6 +3545,21 @@ mesh = SubResource("ArrayMesh_w0irr")
 transform = Transform3D(0.9518509, -0.30656135, 0, 0.30656135, 0.9518509, 0, 0, 0, 1, -1.7275808, 6.979753, -9.217929)
 mesh = SubResource("ArrayMesh_btlhc")
 
+[node name="SpotLight3D" type="SpotLight3D" parent="spacecraft" unique_id=559263349]
+transform = Transform3D(0.969363, 0, -0.2456326, 0, 1, 0, 0.2456326, 0, 0.969363, -4.435238, 6.5465517, -12.859476)
+light_energy = 1.5
+spot_range = 200.0
+spot_attenuation = 0.5
+spot_angle = 22.024563
+spot_angle_attenuation = 0.17075504
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="spacecraft" unique_id=1018575379]
+transform = Transform3D(0.96944535, 0, 0.24530739, 0, 1, 0, -0.24530739, 0, 0.96944535, 4.435, 6.547, -12.859)
+spot_range = 200.0
+spot_attenuation = 0.5
+spot_angle = 22.024563
+spot_angle_attenuation = 0.17
+
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1236830788]
 anisotropic_filtering_level = 3
 size = Vector2i(1280, 720)
@@ -3555,5 +3570,3 @@ size = Vector2i(1280, 720)
 size = Vector2i(1280, 720)
 
 [node name="Radio" parent="SubViewport2" unique_id=129175664 instance=ExtResource("6_7oo5u")]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=800547718]

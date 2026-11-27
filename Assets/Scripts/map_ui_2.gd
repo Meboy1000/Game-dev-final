@@ -7,6 +7,7 @@ var dragging := false
 const MIN_ZOOM := 0.1
 const MAX_ZOOM := 20.0
 const TARGET_GRID_PIXELS := 100.0
+const WORLD_SIZE := 2000
 
 var font := ThemeDB.fallback_font
 const LABEL_FONT_SIZE := 30
@@ -82,6 +83,8 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		if dragging:
 			camera_pos -= event.relative / zoom
+			camera_pos.x = clamp(camera_pos.x, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
+			camera_pos.y = clamp(camera_pos.y, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
 
 		# Needed for both panning and the live circle preview.
 		queue_redraw()
@@ -93,6 +96,8 @@ func _zoom_at_mouse(factor: float, mouse_pos: Vector2):
 
 	var world_after := screen_to_world(mouse_pos)
 	camera_pos += world_before - world_after
+	camera_pos.x = clamp(camera_pos.x, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
+	camera_pos.y = clamp(camera_pos.y, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
 	queue_redraw()
 
 func screen_to_world(screen_pos: Vector2) -> Vector2:
@@ -103,7 +108,7 @@ func world_to_screen(world_pos: Vector2) -> Vector2:
 
 func _draw():
 	# Black background
-	draw_rect(Rect2(Vector2.ZERO, size), Color(.12,.12,.12,1))
+	draw_rect(Rect2(Vector2.ZERO, size), Color(.1,.1,.1,1))
 
 	var grid_step := get_grid_step()
 	var visible_top_left := screen_to_world(Vector2.ZERO)
@@ -244,7 +249,7 @@ func _draw():
 			"%.2f" % radius_world,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			14,
+			LABEL_FONT_SIZE-4,
 			Color.WHITE
 		)
 
