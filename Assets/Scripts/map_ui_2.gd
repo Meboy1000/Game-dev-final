@@ -1,15 +1,16 @@
 extends Control
 
 var camera_pos := Vector2.ZERO   # World coordinate at the screen center
-var zoom := 1.0                  # Pixels per world unit multiplier
+var zoom := 2.0                  # Pixels per world unit multiplier
 var dragging := false
 
 const MIN_ZOOM := 0.1
 const MAX_ZOOM := 20.0
-const TARGET_GRID_PIXELS := 70.0
+const TARGET_GRID_PIXELS := 100.0
+const WORLD_SIZE := 2000
 
 var font := ThemeDB.fallback_font
-const LABEL_FONT_SIZE := 14
+const LABEL_FONT_SIZE := 30
 
 # Keep track of drawing states
 enum State { WAITING, DRAWING }
@@ -31,6 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			placed_circles.clear()
 			current_state = State.WAITING
 			queue_redraw()
+
 			
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -81,6 +83,8 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		if dragging:
 			camera_pos -= event.relative / zoom
+			camera_pos.x = clamp(camera_pos.x, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
+			camera_pos.y = clamp(camera_pos.y, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
 
 		# Needed for both panning and the live circle preview.
 		queue_redraw()
@@ -92,6 +96,8 @@ func _zoom_at_mouse(factor: float, mouse_pos: Vector2):
 
 	var world_after := screen_to_world(mouse_pos)
 	camera_pos += world_before - world_after
+	camera_pos.x = clamp(camera_pos.x, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
+	camera_pos.y = clamp(camera_pos.y, -WORLD_SIZE*zoom, WORLD_SIZE*zoom)
 	queue_redraw()
 
 func screen_to_world(screen_pos: Vector2) -> Vector2:
@@ -102,7 +108,7 @@ func world_to_screen(world_pos: Vector2) -> Vector2:
 
 func _draw():
 	# Black background
-	draw_rect(Rect2(Vector2.ZERO, size), Color.BLACK)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(.1,.1,.1,1))
 
 	var grid_step := get_grid_step()
 	var visible_top_left := screen_to_world(Vector2.ZERO)
@@ -122,7 +128,7 @@ func _draw():
 		if x == 0:
 			color = Color(0.8, 0.25, 0.25) # Y axis
 
-		draw_line(Vector2(screen_x, 0), Vector2(screen_x, size.y), color, 1.0)
+		draw_line(Vector2(screen_x, 0), Vector2(screen_x, size.y), color, 2.0)
 
 	for y in range(int(min_y / grid_step), int(max_y / grid_step) + 1):
 		var world_y := y * grid_step
@@ -210,7 +216,7 @@ func _draw():
 			radius_label,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			14,
+			LABEL_FONT_SIZE,
 			Color.WHITE
 		)
 
@@ -243,7 +249,7 @@ func _draw():
 			"%.2f" % radius_world,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			14,
+			LABEL_FONT_SIZE-4,
 			Color.WHITE
 		)
 
@@ -273,3 +279,32 @@ func draw_circle_outline(
 		return
 
 	draw_arc(center, radius, 0.0, TAU, 64, color, width, true)
+	
+func draw_station_mark(
+	center: Vector2,
+	color: Color,
+	size: float
+) -> void:
+	# Position the circle head above the (0,0) tip
+	var circle_center := Vector2(0, -55 + 20)
+	
+	# Calculate tangent points so the triangle blends smoothly into the circle
+	var dist := 55 - 20
+	var angle := asin(clamp(20 / dist, -1.0, 1.0))
+	
+	var left_tangent := circle_center + Vector2(-cos(angle), sin(angle)) * 20
+	var right_tangent := circle_center + Vector2(cos(angle), sin(angle)) * 20
+	
+	# 1. Draw the pointed triangle base (tip at Vector2.ZERO)
+	var triangle_points := PackedVector2Array([
+		Vector2.ZERO,
+		left_tangent,
+		right_tangent
+	])
+	draw_colored_polygon(triangle_points, color)
+	
+	# 2. Draw the outer circular head
+	draw_circle(circle_center, 20, color)
+	
+	# 3. Draw the inner dot
+	draw_circle(circle_center, 20 * 0.4, color)
