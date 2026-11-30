@@ -4364,6 +4364,11 @@ spot_attenuation = 0.5
 spot_angle = 22.024563
 spot_angle_attenuation = 0.17
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="spacecraft" unique_id=1433199703]
+transform = Transform3D(0.9999798, -0.006368037, -5.995228e-05, -0.0063683186, -0.9999355, -0.009413954, 7.475876e-12, 0.009414146, -0.9999557, 0.53255486, 7.3864794, -4.687708)
+mesh = SubResource("BoxMesh_bj8qy")
+surface_material_override/0 = SubResource("StandardMaterial3D_rxc4x")
+
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1236830788]
 anisotropic_filtering_level = 3
 size = Vector2i(1280, 720)
@@ -4374,8 +4379,3 @@ size = Vector2i(1280, 720)
 size = Vector2i(1280, 720)
 
 [node name="Radio" parent="SubViewport2" unique_id=129175664 instance=ExtResource("6_7oo5u")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1433199703]
-transform = Transform3D(0.9999798, -0.006368037, -5.995228e-05, -0.0063683186, -0.9999355, -0.009413954, 7.475876e-12, 0.009414146, -0.9999557, 0.53255486, 7.3864794, -4.687708)
-mesh = SubResource("BoxMesh_bj8qy")
-surface_material_override/0 = SubResource("StandardMaterial3D_rxc4x")

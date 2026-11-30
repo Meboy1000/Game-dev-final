@@ -17,4 +17,6 @@ func _ready() -> void:
 	world.positions_updated.connect(visuals.update_visual_positions)
 	
 	visuals.collect_artifact.connect(world.remove_object)
+	world.position = Vector3(0, -100, 0)
 	world.hide()
+	
