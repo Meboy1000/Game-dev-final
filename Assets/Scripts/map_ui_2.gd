@@ -21,6 +21,8 @@ var preview_radius: float = 0.0
 
 # Store permanently placed circles as a list of dictionaries: [{"center": Vector2, "radius": float}]
 var placed_circles: Array = []
+# Store signals as a list of dictionaries [{"position": Vector2, "id": Sprite2D, "enabled": bool}]
+var signals: Array = []
 
 func _ready():
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -107,9 +109,11 @@ func world_to_screen(world_pos: Vector2) -> Vector2:
 	return size * 0.5 + (world_pos - camera_pos) * zoom
 
 func _draw():
+	
 	# Black background
 	draw_rect(Rect2(Vector2.ZERO, size), Color(.1,.1,.1,1))
-
+	move_stations()
+	
 	var grid_step := get_grid_step()
 	var visible_top_left := screen_to_world(Vector2.ZERO)
 	var visible_bottom_right := screen_to_world(size)
@@ -280,31 +284,15 @@ func draw_circle_outline(
 
 	draw_arc(center, radius, 0.0, TAU, 64, color, width, true)
 	
-func draw_station_mark(
-	center: Vector2,
-	color: Color,
-	size: float
-) -> void:
-	# Position the circle head above the (0,0) tip
-	var circle_center := Vector2(0, -55 + 20)
+func move_stations():
+	for item in signals:
+		item.id.position = world_to_screen(item.position)
 	
-	# Calculate tangent points so the triangle blends smoothly into the circle
-	var dist := 55 - 20
-	var angle := asin(clamp(20 / dist, -1.0, 1.0))
-	
-	var left_tangent := circle_center + Vector2(-cos(angle), sin(angle)) * 20
-	var right_tangent := circle_center + Vector2(cos(angle), sin(angle)) * 20
-	
-	# 1. Draw the pointed triangle base (tip at Vector2.ZERO)
-	var triangle_points := PackedVector2Array([
-		Vector2.ZERO,
-		left_tangent,
-		right_tangent
-	])
-	draw_colored_polygon(triangle_points, color)
-	
-	# 2. Draw the outer circular head
-	draw_circle(circle_center, 20, color)
-	
-	# 3. Draw the inner dot
-	draw_circle(circle_center, 20 * 0.4, color)
+func loadsignal(id: String, position: Vector2):
+	var item_scene: PackedScene = load(id)
+	var item = item_scene.instantiate()
+	item.position = world_to_screen(position)
+	signals.append({"position":position, 
+					"id":item, 
+					"enabled":true})
+	add_child(item)
