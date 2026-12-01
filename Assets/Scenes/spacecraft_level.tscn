@@ -3737,6 +3737,7 @@ heightmap_texture = ExtResource("82_4jrec")
 
 [node name="SpacecraftLevel" type="Node3D" unique_id=1386038015]
 script = ExtResource("1_ptljw")
+stationpath = "res://Assets/Scenes/Prefabs/station_icon.tscn"
 
 [node name="spacecraft" type="Node3D" parent="." unique_id=1903717983]
 script = ExtResource("1_7oo5u")

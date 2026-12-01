@@ -85,7 +85,6 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		subViewport.push_input(event)
 	elif event is InputEventMouseMotion:
-		print("its moving dipshit")
 		var e := event.duplicate() as InputEventMouseMotion
 		e.position = simMousePos
 		e.global_position = simMousePos

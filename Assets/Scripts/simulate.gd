@@ -7,10 +7,13 @@ signal loadposition(id: String, position: Vector2)
 var spawned_visuals: Dictionary = {}
 var mapscene
 
+@export var stationpath: String
+
+
 func _ready() -> void:
 	mapscene = get_child(-2).get_child(0)
 	#localpos.connect(mapscene.updateship)
-	#localpos.connect(mapscene.loadpositions)
+	loadposition.connect(mapscene.loadpositions)
 	
 
 func spawn_object(id: String, scene_path: String) -> void:
@@ -35,8 +38,9 @@ func update_visual_positions(relative_positions: Dictionary) -> void:
 func update_pos(position : Vector3):
 	localpos.emit(Vector2(position.x, position.z))
 
-func loadtheboat(mapdata: Dictionary):
+func loadtheboat(mapdata: Array) -> void:
+	print("loadingtheboat")
 	for sig in mapdata:
 		if sig.type == "station":
-			pass
+			loadposition.emit(stationpath, sig.position)
 			

@@ -288,7 +288,8 @@ func move_stations():
 	for item in signals:
 		item.id.position = world_to_screen(item.position)
 	
-func loadsignal(id: String, position: Vector2):
+func loadpositions(id: String, position: Vector2):
+	print("station loaded?")
 	var item_scene: PackedScene = load(id)
 	var item = item_scene.instantiate()
 	item.position = world_to_screen(position)
