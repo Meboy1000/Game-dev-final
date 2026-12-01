@@ -3957,7 +3957,8 @@ mesh = SubResource("ArrayMesh_fj1c8")
 surface_material_override/0 = SubResource("StandardMaterial3D_bppv6")
 
 [node name="Control_lever_pole_right" type="MeshInstance3D" parent="spacecraft" unique_id=1907893959]
-transform = Transform3D(1, 0, 0, 0, 0.9460959, -0.32388666, 0, 0.32388666, 0.9460959, 0.65601015, 2.25713, -13.111149)
+transform = Transform3D(1, 0, 0, 0, 0.9460959, -0.32388666, 0, 0.32388666, 0.9460959, 0.65601015, 2.25713, -17.273708)
+visible = false
 mesh = SubResource("ArrayMesh_fgbvy")
 surface_material_override/0 = SubResource("StandardMaterial3D_keubo")
 
