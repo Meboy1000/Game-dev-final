@@ -69,9 +69,6 @@ alignment = 1
 script = ExtResource("2_0vqcf")
 buttonprefab = ExtResource("3_0vqcf")
 
-[node name="Button" parent="ReferenceRect/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=499230586 instance=ExtResource("3_0vqcf")]
-layout_mode = 2
-
 [node name="VBoxContainer2" type="VBoxContainer" parent="ReferenceRect/HBoxContainer" unique_id=593510794]
 layout_mode = 2
 size_flags_horizontal = 3
