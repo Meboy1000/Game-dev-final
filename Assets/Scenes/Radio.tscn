@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://bhw5qsaxgxkra"]
 
 [ext_resource type="Texture2D" uid="uid://cvqckdo4d73ck" path="res://icon.svg" id="1_6sfj6"]
+[ext_resource type="Script" uid="uid://chdf00fxog2xq" path="res://Assets/Scripts/RadioController.gd" id="1_ntkd7"]
+[ext_resource type="Script" uid="uid://54k4rokkacc2" path="res://Assets/Scripts/RadioStationSelecter.gd" id="2_0vqcf"]
+[ext_resource type="PackedScene" uid="uid://dockbm6u18b85" path="res://Assets/Scenes/Prefabs/RadioButton.tscn" id="3_0vqcf"]
+[ext_resource type="Shader" uid="uid://mqimbpyhdlxg" path="res://Assets/Materials/crt_shader.gdshader" id="4_52q2j"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
-bg_color = Color(0.003921569, 0.003921569, 0.003921569, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0, 0.491344, 0, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdnf1"]
+shader = ExtResource("4_52q2j")
+
+[sub_resource type="QuadMesh" id="QuadMesh_bxdtn"]
+size = Vector2(1920, 1080)
 
 [node name="Radio" type="Control" unique_id=129175664]
 layout_mode = 3
@@ -17,6 +19,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_ntkd7")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=382956366]
 layout_mode = 1
@@ -25,7 +29,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 2
+color = Color(0.029506557, 0.029506557, 0.029506557, 1)
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1532277606]
 layout_mode = 1
@@ -34,6 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 border_color = Color(0, 0.6509804, 0, 1)
 border_width = 2.9
 
@@ -46,37 +52,25 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ReferenceRect/HBoxContainer" unique_id=517280642]
+[node name="ScrollContainer" type="ScrollContainer" parent="ReferenceRect/HBoxContainer" unique_id=750812550]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ReferenceRect/HBoxContainer/ScrollContainer" unique_id=517280642]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.1, 0.205)
+offset_transform_visual_only = false
 theme_override_constants/separation = 16
 alignment = 1
+script = ExtResource("2_0vqcf")
+buttonprefab = ExtResource("3_0vqcf")
 
-[node name="Button" type="Button" parent="ReferenceRect/HBoxContainer/VBoxContainer" unique_id=387097240]
-custom_minimum_size = Vector2(0, 50)
+[node name="Button" parent="ReferenceRect/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=499230586 instance=ExtResource("3_0vqcf")]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
-text = "Station X"
-
-[node name="Button2" type="Button" parent="ReferenceRect/HBoxContainer/VBoxContainer" unique_id=948778713]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-text = "Station X"
-
-[node name="Button3" type="Button" parent="ReferenceRect/HBoxContainer/VBoxContainer" unique_id=277309489]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-text = "Station X"
-
-[node name="Button4" type="Button" parent="ReferenceRect/HBoxContainer/VBoxContainer" unique_id=263136928]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-text = "Station X"
-
-[node name="Button5" type="Button" parent="ReferenceRect/HBoxContainer/VBoxContainer" unique_id=839659742]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-text = "Station X"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="ReferenceRect/HBoxContainer" unique_id=593510794]
 layout_mode = 2
@@ -90,6 +84,7 @@ texture = ExtResource("1_6sfj6")
 [node name="HBoxContainer" type="HBoxContainer" parent="ReferenceRect/HBoxContainer/VBoxContainer2" unique_id=1970668919]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ReferenceRect/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=572026331]
 layout_mode = 2
@@ -100,7 +95,7 @@ layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "STATION X:"
+text = "station"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -122,7 +117,7 @@ layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "STATION X:"
+text = "station"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -144,7 +139,7 @@ layout_mode = 2
 size_flags_vertical = 6
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "STATION X:"
+text = "station"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -156,3 +151,12 @@ theme_override_font_sizes/font_size = 40
 text = "2093.55"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1165411711]
+layer = 10
+offset = Vector2(960, 540)
+transform = Transform2D(1, 0, 0, 1, 960, 540)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=819526232]
+material = SubResource("ShaderMaterial_gdnf1")
+mesh = SubResource("QuadMesh_bxdtn")

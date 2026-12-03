@@ -23,7 +23,7 @@ var preview_radius: float = 0.0
 var placed_circles: Array = []
 # Store signals as a list of dictionaries [{"position": Vector2, "id": Sprite2D, "enabled": bool}]
 var signals: Array = []
-
+var ship_pos: Vector2
 func _ready():
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	queue_redraw()
@@ -34,6 +34,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			placed_circles.clear()
 			current_state = State.WAITING
 			queue_redraw()
+
+func updateship(pos: Vector2):
+	ship_pos = pos
 
 			
 func _gui_input(event: InputEvent) -> void:
@@ -289,7 +292,7 @@ func move_stations():
 		item.id.position = world_to_screen(item.position)
 	
 func loadpositions(id: String, position: Vector2):
-	print("station loaded?")
+	print("station loaded")
 	var item_scene: PackedScene = load(id)
 	var item = item_scene.instantiate()
 	item.position = world_to_screen(position)
