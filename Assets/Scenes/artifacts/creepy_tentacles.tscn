@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://x52dpucdpln0"]
+
+[ext_resource type="PackedScene" uid="uid://dpmsjc4mak32i" path="res://Assets/Models/stalenhag_environment_project_spider_mech.glb" id="1_nhg8j"]
+
+[node name="creepy_tentacles" type="Node3D" unique_id=1929584921]
+
+[node name="Sketchfab_Scene" parent="." unique_id=713313134 instance=ExtResource("1_nhg8j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49534726, 0.58816206, 0.035972357)

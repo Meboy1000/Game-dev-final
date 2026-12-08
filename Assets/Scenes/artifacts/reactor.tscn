@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://170kad8krr1h"]
+
+[ext_resource type="PackedScene" uid="uid://di1a0xfvt4mvm" path="res://Assets/Models/mini_reactor.glb" id="1_pt6kf"]
+
+[node name="Reactor" type="Node3D" unique_id=1405523010]
+
+[node name="Sketchfab_Scene" parent="." unique_id=681656763 instance=ExtResource("1_pt6kf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64897764, 0, -1.3585722)

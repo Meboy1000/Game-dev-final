@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bo3b2n43psvv2"]
+
+[ext_resource type="PackedScene" uid="uid://bwboar3vsuuy4" path="res://Assets/Models/Asteroid_2b.fbx" id="1_i0ok2"]
+[ext_resource type="Texture2D" uid="uid://cc22f4uyx2dyv" path="res://textures/Textures/asteroid/Asteroid2b_Color_2K.png" id="2_21snb"]
+[ext_resource type="Texture2D" uid="uid://6rgj6g4nu00n" path="res://textures/Textures/asteroid/Asteroid2b_Metalness_2K.png" id="3_dx7mq"]
+[ext_resource type="Texture2D" uid="uid://bgc1xackpx8wb" path="res://textures/Textures/asteroid/Asteroid2b_NormalDX_2K.png" id="4_bkqsh"]
+[ext_resource type="Texture2D" uid="uid://j1ggynfwepek" path="res://textures/Textures/asteroid/Asteroid2b_Roughness_2K.png" id="5_unrsl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqka7"]
+albedo_texture = ExtResource("2_21snb")
+metallic = 1.0
+metallic_texture = ExtResource("3_dx7mq")
+roughness_texture = ExtResource("5_unrsl")
+normal_enabled = true
+normal_texture = ExtResource("4_bkqsh")
+
+[node name="Asteroid" type="Node2D" unique_id=44954341]
+
+[node name="Asteroid_2b" parent="." unique_id=515837276 instance=ExtResource("1_i0ok2")]
+
+[node name="Asteroid_2b" parent="Asteroid_2b" index="0" unique_id=767980317]
+material_override = SubResource("StandardMaterial3D_oqka7")
+
+[editable path="Asteroid_2b"]

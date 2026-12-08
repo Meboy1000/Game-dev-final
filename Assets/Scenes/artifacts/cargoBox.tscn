@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bx5dnsmx5j4br"]
+
+[ext_resource type="PackedScene" uid="uid://cf26d7qmnwi4l" path="res://Assets/Models/sci-fi_cargo_crate.glb" id="1_14sbt"]
+
+[node name="CargoBox" type="Node3D" unique_id=1944902001]
+
+[node name="Sketchfab_Scene" parent="." unique_id=457638012 instance=ExtResource("1_14sbt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.084792495, 0.36553365, -0.05796814)

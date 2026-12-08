@@ -33,3 +33,7 @@ func update_visual_positions(relative_positions: Dictionary) -> void:
 
 func update_pos(position : Vector3):
 	localpos.emit(Vector2(position.x, position.z))
+
+
+func _on_learn_pressed() -> void:
+	pass # Replace with function body.

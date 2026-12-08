@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://dym278kf31hps"]
+
+[ext_resource type="Script" uid="uid://cooy5weh73xqc" path="res://Assets/Scenes/user_interface.gd" id="1_iwd7j"]
+[ext_resource type="VideoStream" uid="uid://d10hbahtwwxng" path="res://Assets/MainMenu/openscreen.ogv" id="1_jra2c"]
+[ext_resource type="Texture2D" uid="uid://bj4mq4f4jigh3" path="res://Assets/MainMenu/Screenshot 2026-12-05 at 6.44.24 PM.png" id="2_ob5tc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1or2"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8uo1i"]
+bg_color = Color(0.39607844, 0.6, 0.18039216, 1)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.39607844, 0.6, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_usqlq"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwd7j"]
+bg_color = Color(0.39607844, 0.6, 0.18039216, 1)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.39607844, 0.6, 0.18039216, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iwd7j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ob5tc"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.39607844, 0.6, 0.18039216, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ob5tc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bj8qy"]
+bg_color = Color(0.39607844, 0.6, 0.18039216, 1)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.39607844, 0.6, 0.18039216, 1)
+
+[node name="MainMenu" type="Control" unique_id=761975743]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iwd7j")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2111474211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_jra2c")
+autoplay = true
+expand = true
+loop = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=31862115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ob5tc")
+expand_mode = 1
+
+[node name="Quit" type="Button" parent="." unique_id=365506140]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.142
+anchor_top = 0.86100006
+anchor_right = 0.142
+anchor_bottom = 0.86100006
+offset_left = 0.35998535
+offset_top = 0.11993408
+offset_right = 425.36
+offset_bottom = 84.119934
+theme_override_styles/normal = SubResource("StyleBoxFlat_b1or2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uo1i")
+
+[node name="About" type="Button" parent="." unique_id=1219785207]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.141
+anchor_top = 0.767
+anchor_right = 0.141
+anchor_bottom = 0.767
+offset_left = -0.7200012
+offset_top = -0.3600464
+offset_right = 424.28
+offset_bottom = 83.63995
+theme_override_styles/normal = SubResource("StyleBoxFlat_usqlq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_iwd7j")
+
+[node name="Options" type="Button" parent="." unique_id=41064441]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.143
+anchor_top = 0.67600006
+anchor_right = 0.143
+anchor_bottom = 0.67600006
+offset_left = -0.55999756
+offset_top = -0.080078125
+offset_right = 424.44
+offset_bottom = 83.91992
+theme_override_styles/normal = SubResource("StyleBoxEmpty_iwd7j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ob5tc")
+
+[node name="Play" type="Button" parent="." unique_id=1532254760]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.142
+anchor_top = 0.58100003
+anchor_right = 0.142
+anchor_bottom = 0.58100003
+offset_left = -0.64001465
+offset_top = 0.5199585
+offset_right = 424.36
+offset_bottom = 84.51996
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ob5tc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bj8qy")
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

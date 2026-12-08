@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmf65icnh2sff"]
+
+[ext_resource type="PackedScene" uid="uid://bjw3260xq02v5" path="res://Assets/Models/space_station (3).glb" id="1_hygc0"]
+
+[node name="Spacecraft6" type="Node3D" unique_id=149393440]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1563153476 instance=ExtResource("1_hygc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.111489534, 0, 0.8910774)

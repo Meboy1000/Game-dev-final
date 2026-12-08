@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cyfaua8gi8h4b"]
+
+[ext_resource type="PackedScene" uid="uid://b36ye6xmh5qgb" path="res://Assets/Models/portable_radio__walkie_talkie_dual_band.glb" id="1_kmxot"]
+
+[node name="Radio" type="Node3D" unique_id=1089267700]
+
+[node name="Sketchfab_Scene" parent="." unique_id=124844517 instance=ExtResource("1_kmxot")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.0071916804, 0.005084805, 0.032076225)

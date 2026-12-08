@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bfkjmklbcbg0a"]
+
+[ext_resource type="PackedScene" uid="uid://2hcsyfo18wvo" path="res://Assets/Models/tcm_core_virlance.glb" id="1_n7b6o"]
+
+[node name="EnergyCore" type="Node3D" unique_id=417864588]
+
+[node name="Sketchfab_Scene" parent="." unique_id=310463908 instance=ExtResource("1_n7b6o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005592227, 0.9347825, 0.067365885)
