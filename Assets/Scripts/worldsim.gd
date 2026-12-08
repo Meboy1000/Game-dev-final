@@ -3,6 +3,8 @@ extends Node3D
 signal object_entered_range(id: String, scene_path: String)
 signal object_exited_range(id: String)
 signal positions_updated(relative_positions: Dictionary)
+signal loadthemap(mapstuff: Array)
+signal the_ship_is_here(pos: Vector2)
 
 @export var render_distance: float = 500.0
 @export var dummyship: Node3D
@@ -11,6 +13,7 @@ var world_objects: Dictionary = {}
 var active_ids: Array[String] = []
 var dummy_ship_pos: Vector3 = Vector3.ZERO
 var ship_velocity: Vector3 = Vector3.ZERO
+var mapdata: Array = []
 
 func _ready() -> void:
 	for child in get_children():
@@ -22,11 +25,17 @@ func _ready() -> void:
 				print(child.scene)
 				var data = {"pos": child.position, "scene": child.scene}
 				world_objects[name] = data
+				var mapd = {"position": Vector2(data.pos.x, data.pos.z), "type": "station", "name": child.signame}
+				mapdata.append(mapd)
+	
 
+func loaded() -> void:
+	loadthemap.emit(mapdata)
+	
 func _physics_process(delta: float) -> void:
 	# 1. Move the dummy ship in world space
 	dummy_ship_pos = dummyship.position
-	
+	the_ship_is_here.emit(Vector2(dummy_ship_pos.x, dummy_ship_pos.z))
 	var relative_data: Dictionary = {}
 	
 	# 2. Check distances and calculate relative offsets

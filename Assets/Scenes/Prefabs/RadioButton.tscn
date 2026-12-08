@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dockbm6u18b85"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0.491344, 0, 1)
+
+[node name="Button" type="Button" unique_id=499230586]
+custom_minimum_size = Vector2(0, 100)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
+action_mode = 0
+text = "Station X"

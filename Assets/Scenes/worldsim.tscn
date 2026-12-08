@@ -6,7 +6,13 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_qve38"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0lgwq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uq0r1"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qve38"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dgtjj"]
 
 [node name="Worldsim" type="Node3D" unique_id=1178754799 node_paths=PackedStringArray("dummyship")]
 script = ExtResource("1_uq0r1")
@@ -16,17 +22,60 @@ dummyship = NodePath("ship")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 0)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/signal.tscn"
+scene = "res://Assets/Scenes/Prefabs/signal.tscn"
+signame = "Station A"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="station" unique_id=1733465424]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="station/StaticBody3D" unique_id=1141420161]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_0lgwq")
+
+[node name="station3" type="MeshInstance3D" parent="." unique_id=898311694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 128.79132)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/Prefabs/signal.tscn"
+signame = "Station B"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="station3" unique_id=48713619]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="station3/StaticBody3D" unique_id=948291622]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_0lgwq")
 
 [node name="station2" type="MeshInstance3D" parent="." unique_id=1128309627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12532759, 0, -109.4493)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/signal.tscn"
+scene = "res://Assets/Scenes/Prefabs/signal.tscn"
+signame = "Station C"
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="station2" unique_id=617726169]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="station2/StaticBody3D2" unique_id=1862692314]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="station4" type="MeshInstance3D" parent="." unique_id=669480550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.53813, 0, -512.4767)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/Prefabs/signal.tscn"
+signame = "Station D"
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="station4" unique_id=608788837]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="station4/StaticBody3D2" unique_id=1510438088]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
 
 [node name="ship" type="CharacterBody3D" parent="." unique_id=826491139]
 script = ExtResource("3_dgtjj")
 
 [node name="ship" type="MeshInstance3D" parent="ship" unique_id=816361765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12532759, 0, 0.0822258)
 mesh = SubResource("CapsuleMesh_qve38")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ship" unique_id=657290135]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dgtjj")

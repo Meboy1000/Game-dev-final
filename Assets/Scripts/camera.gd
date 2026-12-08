@@ -6,8 +6,8 @@ extends Camera3D
 @export var smooth_speed: float = 4.0
 
 @export var raycaster: RayCast3D
-@export var subViewport: SubViewport
-@export var map: MeshInstance3D
+var subViewport: SubViewport
+var map: MeshInstance3D
 
 var initial_rotation: Vector3
 var hovering := false
@@ -49,6 +49,13 @@ func _process(delta: float) -> void:
 	if not raycaster.is_colliding():
 		hovering = false
 		return
+	if not "port" in raycaster.get_collider():
+		print(raycaster.get_collider())
+		hovering = false
+		return
+	if not hovering:
+		subViewport = raycaster.get_collider().port
+		map = raycaster.get_collider().get_parent()
 	
 
 	var local := map.to_local(raycaster.get_collision_point())
@@ -85,7 +92,6 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		subViewport.push_input(event)
 	elif event is InputEventMouseMotion:
-		print("its moving dipshit")
 		var e := event.duplicate() as InputEventMouseMotion
 		e.position = simMousePos
 		e.global_position = simMousePos

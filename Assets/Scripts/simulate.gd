@@ -2,14 +2,24 @@ extends Node3D
 
 signal collect_artifact(id: String)
 signal localpos(pos: Vector2)
-signal loadpositions(mapdata: Dictionary)
+signal loadposition(id: String, position: Vector2)
+signal load_radio(world: Dictionary)
 # Keeps track of spawned visual nodes: { "asteroid_1": Node3D }
 var spawned_visuals: Dictionary = {}
 var mapscene
+var radioscene
 
-#func _ready() -> void:
-#	mapscene = get_child(-2).get_child(0)
-#	localpos.connect(mapscene.updateship)
+
+@export var stationpath: String
+@export var signalpath: String
+
+func _ready() -> void:
+	mapscene = get_child(-2).get_child(0)
+	radioscene = get_child(-1).get_child(0)
+	localpos.connect(mapscene.updateship)
+	localpos.connect(radioscene.update_distances)
+	loadposition.connect(mapscene.loadpositions)
+	load_radio.connect(radioscene.load_positions)
 	
 
 func spawn_object(id: String, scene_path: String) -> void:
@@ -31,5 +41,17 @@ func update_visual_positions(relative_positions: Dictionary) -> void:
 		if spawned_visuals.has(id):
 			spawned_visuals[id].position = relative_positions[id]
 
-func update_pos(position : Vector3):
-	localpos.emit(Vector2(position.x, position.z))
+func update_pos(position : Vector2):
+	localpos.emit(position)
+
+func loadtheboat(mapdata: Array) -> void:
+	print("loadingtheboat")
+	var dict = {}
+	for sig in mapdata:
+		dict[sig.name] = {"position": sig.position, "enabled": true}
+		if sig.type == "station":
+			loadposition.emit(stationpath, sig.position)
+		elif sig.type == "signal":
+			loadposition.emit(signalpath, sig.position)
+	load_radio.emit(dict)
+			
