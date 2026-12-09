@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dym278kf31hps"]
+[gd_scene format=3 uid="uid://bynbgeaseab3v"]
 
 [ext_resource type="Script" uid="uid://cooy5weh73xqc" path="res://Assets/Scenes/user_interface.gd" id="1_iwd7j"]
 [ext_resource type="VideoStream" uid="uid://d10hbahtwwxng" path="res://Assets/MainMenu/openscreen.ogv" id="1_jra2c"]
@@ -71,6 +71,7 @@ expand = true
 loop = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=31862115]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

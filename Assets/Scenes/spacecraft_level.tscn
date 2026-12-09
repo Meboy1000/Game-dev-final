@@ -4414,7 +4414,6 @@ size = Vector2i(1280, 720)
 
 [node name="Radio" parent="SubViewport2" unique_id=129175664 instance=ExtResource("6_7oo5u")]
 
-
 [node name="IntroductionUI" type="CanvasLayer" parent="." unique_id=2039557563]
 script = ExtResource("121_0it0d")
 
