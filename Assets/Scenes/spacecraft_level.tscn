@@ -121,6 +121,12 @@
 [ext_resource type="Texture2D" uid="uid://cqir3p2nu8au2" path="res://textures/Textures/spaceship_Wires_Metallic.1001.png" id="116_qa5uj"]
 [ext_resource type="Texture2D" uid="uid://cjmapgcx8fssu" path="res://textures/Textures/spaceship_Wires_Normal.1001.png" id="117_0it0d"]
 [ext_resource type="Texture2D" uid="uid://cb2pe7xnkisy3" path="res://textures/Textures/spaceship_Wires_Roughness.1001.png" id="118_cidvi"]
+[ext_resource type="Script" uid="uid://dtg12g3rk2paa" path="res://Assets/Scenes/introduction_ui.gd" id="121_0it0d"]
+[ext_resource type="FontFile" uid="uid://c7go55kot048p" path="res://Assets/MainMenu/BlockCraftMedium-PVLzd.otf" id="121_bpqru"]
+[ext_resource type="Texture2D" uid="uid://bxd7y24ovdga1" path="res://Assets/MainMenu/sound.png" id="122_qa5uj"]
+[ext_resource type="AudioStream" uid="uid://bdofdmm1ygrqh" path="res://Assets/MainMenu/Spacecraft.mp3" id="124_cidvi"]
+[ext_resource type="AudioStream" uid="uid://0pwbsinon0th" path="res://Assets/MainMenu/static.mp3" id="125_ouew5"]
+[ext_resource type="PackedScene" uid="uid://2ykv2uf70pj4" path="res://Assets/Models/lightPanel.glb" id="126_ojbul"]
 
 [sub_resource type="Environment" id="Environment_qve38"]
 background_mode = 1
@@ -3736,6 +3742,30 @@ heightmap_min_layers = 8
 heightmap_max_layers = 32
 heightmap_texture = ExtResource("82_4jrec")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bj8qy"]
+bg_color = Color(0.08, 0.08, 0.08, 0.59607846)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.66022325, 0.8939561, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keubo"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bppv6"]
+bg_color = Color(0.09, 0.09, 0.09, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kl7me"]
+bg_color = Color(0.05565999, 0.11, 0.0473, 0.73333335)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouew5"]
+draw_center = false
+
 [node name="SpacecraftLevel" type="Node3D" unique_id=1386038015]
 script = ExtResource("1_ptljw")
 stationpath = "res://Assets/Scenes/Prefabs/station_icon.tscn"
@@ -4208,6 +4238,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_vy3iu")
 
 [node name="top_panel_control_button_long_2" type="MeshInstance3D" parent="spacecraft" unique_id=1389579472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0635681, 7.2772555, -11.084406)
+visible = false
 mesh = SubResource("ArrayMesh_2j1sa")
 surface_material_override/0 = SubResource("StandardMaterial3D_6y8kx")
 
@@ -4382,3 +4413,1465 @@ size = Vector2i(1280, 720)
 size = Vector2i(1280, 720)
 
 [node name="Radio" parent="SubViewport2" unique_id=129175664 instance=ExtResource("6_7oo5u")]
+
+
+[node name="IntroductionUI" type="CanvasLayer" parent="." unique_id=2039557563]
+script = ExtResource("121_0it0d")
+
+[node name="IntroPanel" type="Control" parent="IntroductionUI" unique_id=56689463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/IntroPanel" unique_id=866106850]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/IntroPanel/DialogueBox" unique_id=1320712436]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 1638.0
+offset_bottom = 153.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Welcome aboard. Would you like to begin your journey or familiarize yourself
+with the spacecraft?"
+horizontal_alignment = 1
+
+[node name="Signal" type="Label" parent="IntroductionUI/IntroPanel/DialogueBox" unique_id=1517780251]
+layout_mode = 0
+offset_left = 1410.0
+offset_top = 26.0
+offset_right = 1669.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "● SIGNAL ONLINE"
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/IntroPanel/DialogueBox" unique_id=496711410]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="Learn" type="Button" parent="IntroductionUI/IntroPanel" unique_id=1743006894]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.279
+anchor_top = 0.892
+anchor_right = 0.279
+anchor_bottom = 0.892
+offset_left = -0.6800537
+offset_top = -0.3600464
+offset_right = 427.31995
+offset_bottom = 64.63995
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "LEARN THE SPACECRAFT"
+
+[node name="Begin" type="Button" parent="IntroductionUI/IntroPanel" unique_id=1966028137]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.521
+anchor_top = 0.88900006
+anchor_right = 0.521
+anchor_bottom = 0.88900006
+offset_left = 0.67993164
+offset_top = -0.12005615
+offset_right = 428.67993
+offset_bottom = 64.879944
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "BEGIN MISSION"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/IntroPanel" unique_id=971500938]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="TutorialUI" type="Control" parent="IntroductionUI" unique_id=805578067]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LookAroundPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1519393533]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/LookAroundPanel" unique_id=1036615343]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=808100918]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "COCKPIT ORIENTATION"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=662075705]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 83.0
+offset_right = 1651.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Before we begin, familiarize yourself with your surroundings. Look aound the spacecraft"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=265950567]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = 0.5699463
+offset_top = -0.055999756
+offset_right = 612.56995
+offset_bottom = 75.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=1306824439]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 42.96997
+offset_top = 1.9599915
+offset_right = 649.97
+offset_bottom = 53.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "MOVE MOUSE TO LOOK AROUND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=889772796]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "01/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=1808824043]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/LookAroundPanel/DialogueBox" unique_id=1421898899]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/LookAroundPanel" unique_id=1589884780]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/LookAroundPanel" unique_id=91535893]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="MapPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=814859351]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/MapPanel" unique_id=303943137]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=1345213757]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "NAVIGATION SYSTEM"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=763950707]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 70.0
+offset_right = 1651.0
+offset_bottom = 153.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "The navigation map is located to your right. Use this system to determine your position 
+in space"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=1703838363]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = 0.5699463
+offset_top = 20.944
+offset_right = 612.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=1406061864]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 39.96997
+offset_top = 20.959991
+offset_right = 646.97
+offset_bottom = 72.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[M] OPEN NAVIGATION MAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=347771861]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "02/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=1422963433]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/MapPanel/DialogueBox" unique_id=1252813530]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/MapPanel" unique_id=5898920]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/MapPanel" unique_id=1192906362]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="MapInteractionPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1545875546]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/MapInteractionPanel" unique_id=389144201]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=607538096]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "SIGNAL TRACKING
+"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=1596273935]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 70.0
+offset_right = 1651.0
+offset_bottom = 153.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Select a coordinate and drag to create a circle on the map with an angle between
+220 Degrees and 250 Degrees. Size of the shape does not matter."
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=1252797210]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.324
+anchor_top = 0.633
+anchor_right = 0.32900003
+anchor_bottom = 0.633
+offset_left = -0.08001709
+offset_top = -0.04800415
+offset_right = 603.56995
+offset_bottom = 75.951996
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=1430698353]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33100003
+anchor_top = 0.69500005
+anchor_right = 0.33100003
+anchor_bottom = 0.69500005
+offset_left = -0.77008057
+offset_top = 0.07998657
+offset_right = 606.2299
+offset_bottom = 52.079987
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "TARGET: 220 -250 DEGREES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=1358161612]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "03/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=716361308]
+layout_mode = 0
+offset_left = 1319.0
+offset_top = 211.0
+offset_right = 1659.0
+offset_bottom = 242.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING CALIBRATION..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/MapInteractionPanel/DialogueBox" unique_id=52892235]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/MapInteractionPanel" unique_id=741615465]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/MapInteractionPanel" unique_id=962574965]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="CloseMapPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1534874862]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/CloseMapPanel" unique_id=1884046512]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=487662093]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "RETURN TO COCKPIT"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=1167530034]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 83.0
+offset_right = 1651.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Close the navigation interface to return to your spacecraft controls."
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=483165645]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = 0.5699463
+offset_top = -0.055999756
+offset_right = 612.56995
+offset_bottom = 75.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=394261994]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 42.96997
+offset_top = 1.9599915
+offset_right = 649.97
+offset_bottom = 53.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[M] CLOSE NAVIGATION MAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=1542438183]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "04/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=1233266830]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/CloseMapPanel/DialogueBox" unique_id=1889035360]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/CloseMapPanel" unique_id=1459061497]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/CloseMapPanel" unique_id=1832306599]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="StationInfoPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1359897442]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/StationInfoPanel" unique_id=194864071]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=4991864]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "STATION INFORMATION"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=129175788]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 1648.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "The terminal to your left displays station coordinates. Use this information to assist 
+with navigation"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=1125370285]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = -4.4300537
+offset_top = 20.944
+offset_right = 607.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=687610462]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[R] OPEN STATION INFORMATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=464803638]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "05/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=1479090129]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/StationInfoPanel/DialogueBox" unique_id=1655159105]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/StationInfoPanel" unique_id=660127488]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/StationInfoPanel" unique_id=105207009]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="CloseStationInfoPanel" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1387574581]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel" unique_id=1098425014]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=23640986]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "RETURN TO COCKPIT"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=481952809]
+layout_mode = 0
+offset_left = -21.0
+offset_top = 76.0
+offset_right = 1713.0
+offset_bottom = 159.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Now that you are familiar with the station information system, return to the cockpit to
+continue your orientation. Use this system to determine coordinates of stations."
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=50994756]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = -4.4300537
+offset_top = 20.944
+offset_right = 607.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=911054927]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[R] CLOSE STATION INFORMATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=1049147033]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "06/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=265162355]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel/DialogueBox" unique_id=919724215]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel" unique_id=429224852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/CloseStationInfoPanel" unique_id=30015819]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="SpacecraftNavigation" type="Control" parent="IntroductionUI/TutorialUI" unique_id=1009783746]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/SpacecraftNavigation" unique_id=1948602364]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=1499268820]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "SPACECRAFT NAVIGATION
+"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=179531589]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 1648.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Use the arrow keys to maneuver the spacecraft throughout space. Adjust your position 
+and direction to navigate to your desired destination. Press all arrow keys to proceed"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=1300881720]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = -29.430054
+offset_top = 34.944
+offset_right = 633.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=1455145555]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[↑][↓][←][→] USE TO MOVE "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=459283088]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "06/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=1367184096]
+layout_mode = 0
+offset_left = 1358.0
+offset_top = 214.0
+offset_right = 1662.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING MOVEMENT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/SpacecraftNavigation/DialogueBox" unique_id=1804998146]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/SpacecraftNavigation" unique_id=166068046]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/SpacecraftNavigation" unique_id=1718617523]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="TutorialComplete" type="Control" parent="IntroductionUI/TutorialUI" unique_id=712102096]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=1729702816]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=75623775]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "ORIENTATION COMPLETE
+"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=956302381]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 1648.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "You are noew familiar with the spacecraft's essential systems. Your mission awaits.
+Remain alert and be aware of your surroundings. Grab all the artifacts. "
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=1374855238]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = 58.569946
+offset_top = 34.944
+offset_right = 547.56995
+offset_bottom = 93.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=1018687423]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "BEGIN MISSION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=1881899187]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "07/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=343188965]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/DialogueBox" unique_id=1446666669]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=1827204583]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="begin" type="Button" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=470982089]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 584.8
+offset_top = -22.76007
+offset_right = 1074.8
+offset_bottom = 31.23993
+theme_override_styles/normal = SubResource("StyleBoxFlat_ouew5")
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=915924895]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="AssistantVoice" type="AudioStreamPlayer" parent="IntroductionUI" unique_id=1891033930]
+stream = ExtResource("124_cidvi")
+autoplay = true
+bus = &"Assistant"
+
+[node name="VoiceTimer" type="Timer" parent="IntroductionUI" unique_id=803611971]
+wait_time = 4.0
+one_shot = true
+
+[node name="StaticSound" type="AudioStreamPlayer" parent="IntroductionUI" unique_id=1493506210]
+stream = ExtResource("125_ouew5")
+volume_db = -35.0
+
+[node name="Artifact Interaction" type="Control" parent="." unique_id=1362371626]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="Artifact Interaction" unique_id=1613259362]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=455151503]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "ARTIFACT INTERACTION
+"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=856404657]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 1648.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Use the arrow keys to maneuver the spacecraft. afjust your position until the artifact 
+is aligned with the center of your observation window."
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Artifact Interaction/DialogueBox" unique_id=529635188]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = -29.430054
+offset_top = 34.944
+offset_right = 633.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=117605414]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[↑][↓][←][→] MANEUVER ARTIFACT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=928698]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "06/07"
+
+[node name="awaitingInput" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=1146484866]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=347131264]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="Artifact Interaction" unique_id=2136779987]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="Artifact Interaction" unique_id=727883513]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="lightPanel" parent="." unique_id=1181497856 instance=ExtResource("126_ojbul")]
+transform = Transform3D(2, 0, 0, 0, -1.9864082, 0.23277129, 0, -0.23277129, -1.9864082, 1.0080462, 7.2553287, -10.715676)
+
+[connection signal="circle_created" from="SubViewport/MapUi" to="IntroductionUI" method="_on_map_ui_circle_created"]
+[connection signal="pressed" from="IntroductionUI/IntroPanel/Learn" to="IntroductionUI" method="_on_learn_pressed"]
+[connection signal="pressed" from="IntroductionUI/IntroPanel/Begin" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/LookAroundPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/begin" to="IntroductionUI" method="_on_tutorial_complete_pressed"]
+[connection signal="finished" from="IntroductionUI/AssistantVoice" to="IntroductionUI" method="_on_assistant_voice_finished"]
+[connection signal="timeout" from="IntroductionUI/VoiceTimer" to="IntroductionUI" method="_on_voice_timer_timeout"]

@@ -54,4 +54,6 @@ func loadtheboat(mapdata: Array) -> void:
 		elif sig.type == "signal":
 			loadposition.emit(signalpath, sig.position)
 	load_radio.emit(dict)
-			
+
+func _on_learn_pressed() -> void:
+	pass # Replace with function body.

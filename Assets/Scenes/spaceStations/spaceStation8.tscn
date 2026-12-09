@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsryrj3q3yoin"]
+
+[ext_resource type="PackedScene" uid="uid://cyw8m2adgrbgy" path="res://Assets/Models/iss-_international_space_station.glb" id="1_wocs6"]
+
+[node name="SpaceStation8" type="Node3D" unique_id=1229093050]
+
+[node name="Sketchfab_Scene" parent="." unique_id=559994660 instance=ExtResource("1_wocs6")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -0.0065234303, 1.1920929e-07, 0.032285064)

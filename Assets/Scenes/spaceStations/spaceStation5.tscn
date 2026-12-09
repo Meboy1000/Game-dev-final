@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dd4maq1c0f8jy"]
+
+[ext_resource type="PackedScene" uid="uid://l2mmgkc456rj" path="res://Assets/Models/1300_followers_celebration_-_space_station.glb" id="1_ek23j"]
+
+[node name="SpaceStation5" type="Node3D" unique_id=1116936977]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1145893551 instance=ExtResource("1_ek23j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.166606, 3.0012493, -11.428511)
