@@ -24,8 +24,9 @@ func _process(delta: float) -> void:
 func _on_begin_pressed() -> void:
 	$AssistantVoice.stop()
 	$VoiceTimer.stop()
-	hide() # Replace with function body.
-	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	$TutorialUI.hide()
+	$"../MissionUI".start_mission()
+	hide() 
 
 
 func _on_assistant_voice_finished() -> void:
@@ -85,13 +86,13 @@ func _input(event: InputEvent) -> void:
 			if event.pressed and not event.echo:
 				if event.keycode == KEY_R:
 					$TutorialUI/StationInfoPanel.hide()
-					$TutorialUI/CloseMapPanel.show()
+					$TutorialUI/CloseStationInfoPanel.show()
 					tutorial_step = 6
 	elif tutorial_step == 6:
 		if event is InputEventKey:
 			if event.pressed and not event.echo:
 				if event.keycode == KEY_R:
-					$TutorialUI/CloseMapPanel.hide()
+					$TutorialUI/CloseStationInfoPanel.hide()
 					$TutorialUI/SpacecraftNavigation.show()
 					tutorial_step = 7
 	elif tutorial_step == 7:
@@ -122,10 +123,13 @@ func _on_map_ui_circle_created(radius: float) -> void:
 func _on_tutorial_complete_pressed() -> void:
 	$TutorialUI.hide()
 	tutorial_step = 0
+	$"../MissionUI".start_mission()
 	hide()
+	
 
 
 func _on_skip_tut_pressed() -> void:
 	$TutorialUI.hide()
 	tutorial_step = 0
+	$"../MissionUI".start_mission()
 	hide()

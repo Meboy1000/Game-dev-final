@@ -64,6 +64,7 @@
 [ext_resource type="Texture2D" uid="uid://bdk111nwvbilp" path="res://textures/Textures/spaceship_CC-5top_Roughness.1001.png" id="60_lx3bk"]
 [ext_resource type="Texture2D" uid="uid://lfkb45l3aos0" path="res://textures/Textures/spaceship_CC-6inside_Height.1001.png" id="61_vy3iu"]
 [ext_resource type="Texture2D" uid="uid://ba0grnakmree0" path="res://textures/Textures/spaceship_CC-6inside_Normal.1001.png" id="62_oxhqf"]
+[ext_resource type="Script" uid="uid://lja8s1v88c4u" path="res://Assets/Scenes/pause_interaction.gd" id="63_5mpka"]
 [ext_resource type="Texture2D" uid="uid://cxdpj448juhn8" path="res://textures/Textures/spaceship_CC-6Outside_BaseColor.1001.png" id="63_mwcwy"]
 [ext_resource type="Texture2D" uid="uid://7bjyerqp11v2" path="res://textures/Textures/spaceship_CC-6Outside_Height.1001.png" id="64_yyhkt"]
 [ext_resource type="Texture2D" uid="uid://ccudb26smj8sr" path="res://textures/Textures/spaceship_CC-6Outside_Metallic.1001.png" id="65_q3w5f"]
@@ -126,7 +127,23 @@
 [ext_resource type="Texture2D" uid="uid://bxd7y24ovdga1" path="res://Assets/MainMenu/sound.png" id="122_qa5uj"]
 [ext_resource type="AudioStream" uid="uid://bdofdmm1ygrqh" path="res://Assets/MainMenu/Spacecraft.mp3" id="124_cidvi"]
 [ext_resource type="AudioStream" uid="uid://0pwbsinon0th" path="res://Assets/MainMenu/static.mp3" id="125_ouew5"]
-[ext_resource type="PackedScene" uid="uid://2ykv2uf70pj4" path="res://Assets/Models/lightPanel.glb" id="126_ojbul"]
+[ext_resource type="Script" uid="uid://d2ccn8cg3ch1p" path="res://Assets/Scenes/mission_ui.gd" id="127_1ml37"]
+[ext_resource type="Script" uid="uid://bqigjeqdstu8l" path="res://Assets/Scenes/horror_events.gd" id="128_pwpb3"]
+[ext_resource type="AudioStream" uid="uid://c6mgyxrbti2kr" path="res://Assets/Music/BackgroundMusic/1557118_FD---Glacial-Downpour.mp3" id="129_4jsdc"]
+[ext_resource type="Script" uid="uid://b178a8e88yhlo" path="res://Assets/Scenes/pause_ui.gd" id="129_cq6j6"]
+[ext_resource type="AudioStream" uid="uid://cxancbrulstgn" path="res://Assets/Music/Sound Effects/knocking.mp3" id="130_y0pwx"]
+[ext_resource type="AudioStream" uid="uid://dpstj6t51idq0" path="res://Assets/Music/Sound Effects/hardKnock.mp3" id="131_vk0x6"]
+[ext_resource type="AudioStream" uid="uid://okhkaw5u5wj0" path="res://Assets/Music/Sound Effects/unknownvoice.mp3" id="132_vu8bs"]
+[ext_resource type="PackedScene" uid="uid://bddeo2m4gla8v" path="res://Assets/Models/xenomorphic_void_wanderer.glb" id="133_n7kqb"]
+[ext_resource type="AudioStream" uid="uid://bt8anrkcdgp6y" path="res://Assets/Music/Sound Effects/ScrapingSound.mp3" id="134_ww7a8"]
+[ext_resource type="AudioStream" uid="uid://d4bp2aj3osmlk" path="res://Assets/Music/Sound Effects/robotnoise.mp3" id="135_26qiu"]
+[ext_resource type="AudioStream" uid="uid://h365jcb1nt05" path="res://Assets/Music/Sound Effects/footsteps.mp3" id="135_ytuir"]
+[ext_resource type="AudioStream" uid="uid://cwqk4lb3s7yxu" path="res://Assets/Music/Sound Effects/dragon-studio-heavy-impact-loud-515259.mp3" id="136_5mpka"]
+[ext_resource type="AudioStream" uid="uid://cm7lu36jwwj2p" path="res://Assets/Music/Sound Effects/breathing.mp3" id="136_7imkk"]
+[ext_resource type="AudioStream" uid="uid://yj8kuhlre366" path="res://Assets/Music/Sound Effects/dragon-studio-hard-heavy-impact-515256.mp3" id="137_cq6j6"]
+[ext_resource type="AudioStream" uid="uid://37fsfhjxroga" path="res://Assets/Music/Sound Effects/onAndoff.mp3" id="137_km11r"]
+[ext_resource type="AudioStream" uid="uid://uyjuicq37k0j" path="res://Assets/Music/Sound Effects/lightsBuzz.mp3" id="138_j5mn3"]
+[ext_resource type="AudioStream" uid="uid://bdyko7k6qgp84" path="res://Assets/Music/Sound Effects/alarm.mp3" id="142_dmalv"]
 
 [sub_resource type="Environment" id="Environment_qve38"]
 background_mode = 1
@@ -1360,6 +1377,36 @@ normal_enabled = true
 normal_texture = ExtResource("62_oxhqf")
 heightmap_enabled = true
 heightmap_texture = ExtResource("61_vy3iu")
+
+[sub_resource type="FontFile" id="FontFile_bj8qy"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
+cache/0/25/0/ascent = 0.0
+cache/0/25/0/descent = 0.0
+cache/0/25/0/underline_position = 0.0
+cache/0/25/0/underline_thickness = 0.0
+cache/0/25/0/scale = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bppv6"]
+height = 0.001
+radius = 0.3618164
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsgyb"]
 resource_name = "CC-6Outside"
@@ -3748,10 +3795,15 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.66022325, 0.8939561, 0, 1)
+border_color = Color(0.498, 0.83, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keubo"]
 draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6313726, 0.9764706, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bppv6"]
 bg_color = Color(0.09, 0.09, 0.09, 1)
@@ -3766,6 +3818,12 @@ bg_color = Color(0.05565999, 0.11, 0.0473, 0.73333335)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouew5"]
 draw_center = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqka7"]
+bg_color = Color(0.11, 0.11, 0.11, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bam20"]
+bg_color = Color(0.6313726, 0.9764706, 0, 1)
+
 [node name="SpacecraftLevel" type="Node3D" unique_id=1386038015]
 script = ExtResource("1_ptljw")
 stationpath = "res://Assets/Scenes/Prefabs/station_icon.tscn"
@@ -3778,6 +3836,14 @@ transform = Transform3D(1, 0, 0, 0, -0.17964517, 0.9837315, 0, -0.9837315, -0.17
 light_color = Color(0.99999994, 0.99942356, 0.9039752, 1)
 light_energy = 0.638
 shadow_enabled = true
+shadow_blur = 7.097
+omni_range = 21.371
+
+[node name="EmergencyLight" type="OmniLight3D" parent="spacecraft" unique_id=341424675]
+transform = Transform3D(1, 0, 0, 0, -0.17964517, 0.9837315, 0, -0.9837315, -0.17964517, 0.6010008, 2.3460922, -6.353202)
+visible = false
+light_color = Color(1, 0.03333336, 0, 1)
+light_indirect_energy = 1.24
 shadow_blur = 7.097
 omni_range = 21.371
 
@@ -4047,9 +4113,32 @@ mesh = SubResource("ArrayMesh_yo2xh")
 surface_material_override/0 = SubResource("StandardMaterial3D_5xhjj")
 
 [node name="Control_speaker" type="MeshInstance3D" parent="spacecraft" unique_id=1421591759]
-transform = Transform3D(1, 0, 0, 0, 0.89435506, -0.44735783, 0, 0.44735783, 0.89435506, 3.0256615, 1.3279083, -11.305114)
+transform = Transform3D(1, 0, 0, 0, 0.89435506, -0.44735783, 0, 0.44735783, 0.89435506, 3.024958, 0.93648016, -11.305114)
 mesh = SubResource("ArrayMesh_oilqr")
 surface_material_override/0 = SubResource("StandardMaterial3D_y337y")
+
+[node name="pauseLabel" type="Label3D" parent="spacecraft/Control_speaker" unique_id=538820571]
+transform = Transform3D(1, 0, 0, 0, -0.034469604, 0.99940574, 0, -0.99940574, -0.034469604, 0.021483421, 0.7990835, 0.03970909)
+modulate = Color(0.7058824, 1, 0.2509804, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PAUSE"
+font = SubResource("FontFile_bj8qy")
+font_size = 25
+
+[node name="pauseIcon" type="Label3D" parent="spacecraft/Control_speaker" unique_id=2126467318]
+transform = Transform3D(0.9997074, -0.021515762, 0.011052877, -0.011295925, -0.011207879, 0.9998732, -0.021389168, -0.9997058, -0.011447459, 0.0033185482, 0.7697425, -0.2476635)
+modulate = Color(0.7058824, 1, 0.2509804, 1)
+text = "Ⅱ"
+font = ExtResource("121_bpqru")
+font_size = 83
+
+[node name="PauseInteraction" type="Area3D" parent="spacecraft/Control_speaker" unique_id=1493819549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006251335, 0.018921375, 0.0056581497)
+script = ExtResource("63_5mpka")
+
+[node name="pauseInteraction" type="CollisionShape3D" parent="spacecraft/Control_speaker/PauseInteraction" unique_id=1232520527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0033185482, 0.7766452, -0.16879082)
+shape = SubResource("CylinderShape3D_bppv6")
 
 [node name="control_speaker_outside" type="MeshInstance3D" parent="spacecraft" unique_id=525405141]
 transform = Transform3D(0.99999875, 0.0014216809, -0.0007281689, -0.0015973123, 0.89004457, -0.45587075, 2.910383e-11, 0.45587134, 0.8900457, 3.0282104, 1.5138953, -10.949273)
@@ -4057,7 +4146,7 @@ mesh = SubResource("ArrayMesh_wbsmx")
 surface_material_override/0 = SubResource("StandardMaterial3D_oe622")
 
 [node name="control_top" type="MeshInstance3D" parent="spacecraft" unique_id=1568370173]
-transform = Transform3D(1, 0, 0, 0, -0.4270897, -0.9042093, 0, 0.9042093, -0.4270897, 0.64455116, 0.7987318, -11.482973)
+transform = Transform3D(1, 0, 0, 0, -0.4270897, -0.9042093, 0, 0.9042093, -0.4270897, 0.64447415, 0.7946141, -11.480169)
 mesh = SubResource("ArrayMesh_s123j")
 surface_material_override/0 = SubResource("StandardMaterial3D_a2xmr")
 
@@ -4343,7 +4432,7 @@ mesh = SubResource("ArrayMesh_adwyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_bpqru")
 
 [node name="wall_right_001" type="MeshInstance3D" parent="spacecraft" unique_id=747604488]
-transform = Transform3D(0, 1, 8.800998e-08, 0.9999493, -1.1920929e-07, 0.010076366, 0.010076366, 8.707866e-08, -0.99994946, 3.8533497, 2.788725, -5.1998)
+transform = Transform3D(0, 1, 8.800998e-08, 0.9999493, -1.1920929e-07, 0.010076366, 0.010076366, 8.707866e-08, -0.99994946, 3.8563013, 2.7618737, -5.2029214)
 mesh = SubResource("ArrayMesh_kxhsk")
 surface_material_override/0 = SubResource("StandardMaterial3D_lx03a")
 
@@ -4425,6 +4514,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="DialogueBox" type="Panel" parent="IntroductionUI/IntroPanel" unique_id=866106850]
 layout_mode = 1
@@ -4440,6 +4530,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+metadata/_edit_use_anchors_ = true
 
 [node name="Dialogue Box" type="Label" parent="IntroductionUI/IntroPanel/DialogueBox" unique_id=1320712436]
 layout_mode = 0
@@ -4456,10 +4547,10 @@ horizontal_alignment = 1
 
 [node name="Signal" type="Label" parent="IntroductionUI/IntroPanel/DialogueBox" unique_id=1517780251]
 layout_mode = 0
-offset_left = 1410.0
-offset_top = 26.0
-offset_right = 1669.0
-offset_bottom = 58.0
+offset_left = 1414.0
+offset_top = 19.0
+offset_right = 1886.0
+offset_bottom = 56.0
 theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
 theme_override_font_sizes/font_size = 30
@@ -4493,6 +4584,7 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
 text = "LEARN THE SPACECRAFT"
+metadata/_edit_use_anchors_ = true
 
 [node name="Begin" type="Button" parent="IntroductionUI/IntroPanel" unique_id=1966028137]
 layout_mode = 1
@@ -4511,6 +4603,7 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
 text = "BEGIN MISSION"
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="IntroductionUI/IntroPanel" unique_id=971500938]
 layout_mode = 1
@@ -4525,6 +4618,7 @@ grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("122_qa5uj")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="TutorialUI" type="Control" parent="IntroductionUI" unique_id=805578067]
 visible = false
@@ -5546,6 +5640,150 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Artifact Interaction" type="Control" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=1362371626]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction" unique_id=1613259362]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -284.0
+offset_right = -108.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="title" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=455151503]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = 1660.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "ARTIFACT INTERACTION
+"
+horizontal_alignment = 1
+
+[node name="Dialogue Box" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=856404657]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 1648.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Use the arrow keys to maneuver the spacecraft. afjust your position until the artifact 
+is aligned with the center of your observation window."
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=529635188]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.551
+anchor_right = 0.32900003
+anchor_bottom = 0.551
+offset_left = -29.430054
+offset_top = 34.944
+offset_right = 633.56995
+offset_bottom = 96.944
+theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
+
+[node name="Action" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=117605414]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.59000003
+anchor_right = 0.30900002
+anchor_bottom = 0.59000003
+offset_left = 22.96997
+offset_top = 26.959991
+offset_right = 629.97
+offset_bottom = 78.95999
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "[↑][↓][←][→] MANEUVER ARTIFACT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="slide" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=928698]
+layout_mode = 0
+offset_left = 1565.0
+offset_top = 23.0
+offset_right = 1824.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "06/07"
+
+[node name="awaitingInput" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=1146484866]
+layout_mode = 0
+offset_left = 1387.0
+offset_top = 214.0
+offset_right = 1663.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "AWAITING INPUT..."
+
+[node name="AssistantName" type="Label" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction/DialogueBox" unique_id=347131264]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 25.0
+offset_right = 407.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="skipTut" type="Button" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction" unique_id=2136779987]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.92200005
+anchor_right = 0.085
+anchor_bottom = 0.92200005
+offset_left = 0.80000305
+offset_top = 0.2399292
+offset_right = 220.8
+offset_bottom = 39.23993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "SKIP TUTORIAL"
+
+[node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/TutorialComplete/Artifact Interaction" unique_id=727883513]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = -265.0
+offset_right = 306.0
+offset_bottom = -218.0
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
 [node name="DialogueBox" type="Panel" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=1729702816]
 layout_mode = 1
 anchors_preset = 12
@@ -5672,14 +5910,14 @@ text = "SKIP TUTORIAL"
 [node name="begin" type="Button" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=470982089]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.085
-anchor_top = 0.92200005
-anchor_right = 0.085
-anchor_bottom = 0.92200005
-offset_left = 584.8
-offset_top = -22.76007
-offset_right = 1074.8
-offset_bottom = 31.23993
+anchor_left = 0.39100003
+anchor_top = 0.90000004
+anchor_right = 0.39100003
+anchor_bottom = 0.90000004
+offset_left = -0.7200928
+offset_top = -6.1035156e-05
+offset_right = 489.2799
+offset_bottom = 53.99994
 theme_override_styles/normal = SubResource("StyleBoxFlat_ouew5")
 
 [node name="TextureRect" type="TextureRect" parent="IntroductionUI/TutorialUI/TutorialComplete" unique_id=915924895]
@@ -5708,7 +5946,331 @@ one_shot = true
 stream = ExtResource("125_ouew5")
 volume_db = -35.0
 
-[node name="Artifact Interaction" type="Control" parent="." unique_id=1362371626]
+[node name="MissionUI" type="CanvasLayer" parent="." unique_id=1718553710]
+script = ExtResource("127_1ml37")
+
+[node name="ObjectivePanel" type="Control" parent="MissionUI" unique_id=1307303953]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueBox" type="Panel" parent="MissionUI/ObjectivePanel" unique_id=123962354]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.007583334
+anchor_top = 0.015074076
+anchor_right = 0.41358337
+anchor_bottom = 0.18007408
+offset_left = -0.5600014
+offset_top = -0.2800026
+offset_right = 0.9199219
+offset_bottom = -0.480011
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+metadata/_edit_use_anchors_ = true
+
+[node name="ObjectiveTest" type="Label" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=885203510]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.063
+anchor_top = 0.208
+anchor_right = -0.063
+anchor_bottom = 0.208
+offset_left = 0.20299911
+offset_top = -0.024002075
+offset_right = 577.203
+offset_bottom = 53.975998
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "Recover unidentified artifacts"
+horizontal_alignment = 1
+
+[node name="ArtifactCount" type="Label" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=3458155]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.023000002
+anchor_top = 0.33100003
+anchor_right = 0.023000002
+anchor_bottom = 0.33100003
+offset_left = 0.03699875
+offset_top = 0.0819931
+offset_right = 121.037
+offset_bottom = 51.081993
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "00/10"
+horizontal_alignment = 1
+
+[node name="missionStatus" type="Label" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=1702188745]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.056
+anchor_right = 0.033
+anchor_bottom = 0.056
+offset_left = 0.22699928
+offset_top = 0.031999588
+offset_right = 374.22702
+offset_bottom = 32.031998
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "● RECOVERY MISSION ACTIVE"
+
+[node name="returnStatus" type="Label" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=1049118216]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.79800004
+anchor_right = 0.029000001
+anchor_bottom = 0.79800004
+offset_left = 0.35099983
+offset_top = -0.044006348
+offset_right = 437.351
+offset_bottom = 31.955994
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "RETURN AUTHORIZARION: PENDING"
+
+[node name="progressBar" type="Label" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=1528086244]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.026
+anchor_top = 0.23
+anchor_right = 0.026
+anchor_bottom = 0.23
+offset_left = -0.30599976
+offset_top = 0.05999756
+offset_right = 749.694
+offset_bottom = 151.06001
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 150
+text = "----------"
+
+[node name="ArtifactProgress" type="ProgressBar" parent="MissionUI/ObjectivePanel/DialogueBox" unique_id=7221974]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.629
+anchor_right = 0.029000001
+anchor_bottom = 0.629
+offset_left = 0.35099983
+offset_top = 0.038002014
+offset_right = 734.351
+offset_bottom = 27.038002
+theme_override_styles/background = SubResource("StyleBoxFlat_oqka7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bam20")
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="EndingPanel" type="Control" parent="MissionUI" unique_id=1377440834]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="MissionUI/EndingPanel" unique_id=780794091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.38431373)
+
+[node name="DialogueBox" type="Panel" parent="MissionUI/EndingPanel" unique_id=58480423]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28800002
+anchor_top = 0.072000004
+anchor_right = 0.75500005
+anchor_bottom = 0.85800004
+offset_left = 0.039978027
+offset_top = 0.23999786
+offset_right = -0.60009766
+offset_bottom = 0.35998535
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="lines" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=679782639]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.40600002
+anchor_top = 0.021000002
+anchor_right = 1.4070001
+anchor_bottom = 0.14500001
+offset_left = -0.22399902
+offset_top = 0.17099953
+offset_right = 0.32788086
+offset_bottom = -0.10501099
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "__________________________________"
+horizontal_alignment = 1
+
+[node name="lines2" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=2012214224]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.40500003
+anchor_top = 0.72
+anchor_right = 1.4080001
+anchor_bottom = 0.84300005
+offset_left = -0.1199646
+offset_top = -0.2800293
+offset_right = 0.43188477
+offset_bottom = 0.29296875
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "__________________________________"
+horizontal_alignment = 1
+
+[node name="reconstructionTitle" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=1246523264]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.018000001
+anchor_top = 0.093
+anchor_right = 1.0
+anchor_bottom = 0.21700001
+offset_left = -0.12800026
+offset_top = 0.042999268
+offset_right = -6.0
+offset_bottom = -0.23300171
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "RECONSTRUCTION COMPLETE
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextLeft" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=1963396189]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.037
+anchor_top = 0.186
+anchor_right = 0.492
+anchor_bottom = 0.74
+offset_left = -0.15200043
+offset_top = 0.085998535
+offset_right = 0.16799927
+offset_bottom = -0.26000977
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "ARTIFACTS RECOVERED
+
+RECOVERY PROTOCOL
+
+CONTAINMENT
+
+PILOT STATUS
+
+RETURN AUTHORIZATION
+
+OCCUPANTS DETECTED"
+
+[node name="cooperation" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=45614935]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.021000002
+anchor_top = 0.78900003
+anchor_right = 0.98700005
+anchor_bottom = 0.84300005
+offset_left = 0.18399811
+offset_top = 0.13897705
+offset_right = -0.35205078
+offset_bottom = 0.29296875
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "Your cooperation is appreciated."
+horizontal_alignment = 1
+
+[node name="TextRight" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=730654895]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.504
+anchor_top = 0.18800001
+anchor_right = 0.96000004
+anchor_bottom = 0.74200004
+offset_left = 0.4159851
+offset_top = 0.38798523
+offset_right = -0.16003418
+offset_bottom = 0.041992188
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "10/10
+
+SUCCESSFUL
+
+FAILED
+
+UNKNOWN
+
+DENIED
+
+2"
+horizontal_alignment = 2
+
+[node name="finalMissionTop" type="Label" parent="MissionUI/EndingPanel/DialogueBox" unique_id=930075507]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.025
+anchor_right = 0.984
+anchor_bottom = 0.061000004
+offset_left = 13.0
+offset_top = -0.22500038
+offset_right = 0.33599854
+offset_bottom = 0.21099472
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "FINAL MISSION RECOVERY REPORT"
+horizontal_alignment = 1
+
+[node name="Return" type="Button" parent="MissionUI/EndingPanel/DialogueBox" unique_id=1328845949]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26000002
+anchor_top = 0.85600007
+anchor_right = 0.72700006
+anchor_bottom = 0.933
+offset_left = 0.039978027
+offset_top = 0.2559204
+offset_right = 9.607971
+offset_bottom = -0.117004395
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "RETURN TO MAIN MENU"
+metadata/_edit_use_anchors_ = true
+
+[node name="BriefingPanel" type="Control" parent="MissionUI" unique_id=1460791799]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -5716,100 +6278,76 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DialogueBox" type="Panel" parent="Artifact Interaction" unique_id=1613259362]
+[node name="DialogueBox" type="Panel" parent="MissionUI/BriefingPanel" unique_id=1103581338]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 142.0
-offset_top = -284.0
-offset_right = -108.0
-offset_bottom = -28.0
+offset_left = 120.0
+offset_top = -725.0
+offset_right = -130.0
+offset_bottom = -282.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
 
-[node name="title" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=455151503]
+[node name="title2" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=37513307]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 22.0
-offset_right = 1660.0
-offset_bottom = 105.0
+offset_left = 24.0
+offset_top = 34.0
+offset_right = 1649.0
+offset_bottom = 139.0
 theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
-theme_override_font_sizes/font_size = 40
-text = "ARTIFACT INTERACTION
+theme_override_font_sizes/font_size = 50
+text = "_________________________________________________________________
 "
 horizontal_alignment = 1
 
-[node name="Dialogue Box" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=856404657]
+[node name="title" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=718194469]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 78.0
-offset_right = 1648.0
-offset_bottom = 161.0
+offset_left = 15.0
+offset_top = 100.0
+offset_right = 445.0
+offset_bottom = 205.0
 theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
-theme_override_font_sizes/font_size = 40
-text = "Use the arrow keys to maneuver the spacecraft. afjust your position until the artifact 
-is aligned with the center of your observation window."
+theme_override_font_sizes/font_size = 50
+text = "MISSION BRIEFING
+"
 horizontal_alignment = 1
 
-[node name="Panel" type="Panel" parent="Artifact Interaction/DialogueBox" unique_id=529635188]
+[node name="Dialogue Box" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=1657116528]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.32900003
-anchor_top = 0.551
-anchor_right = 0.32900003
-anchor_bottom = 0.551
-offset_left = -29.430054
-offset_top = 34.944
-offset_right = 633.56995
-offset_bottom = 96.944
-theme_override_styles/panel = SubResource("StyleBoxFlat_kl7me")
-
-[node name="Action" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=117605414]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.30900002
-anchor_top = 0.59000003
-anchor_right = 0.30900002
-anchor_bottom = 0.59000003
-offset_left = 22.96997
-offset_top = 26.959991
-offset_right = 629.97
-offset_bottom = 78.95999
-theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+anchor_left = 0.016
+anchor_top = 0.36100003
+anchor_right = 0.984
+anchor_bottom = 0.74300003
+offset_left = -0.7200012
+offset_top = 0.07698059
+offset_right = 0.7199707
+offset_bottom = -86.14902
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
 theme_override_font_sizes/font_size = 40
-text = "[↑][↓][←][→] MANEUVER ARTIFACT"
+text = "Your assignment is to recover ten unidentified artifacts scattered throughout this sector. These artifacts are of significant scientific importance. Upon successful recovery of all ten artifacts, your return coordinates will be authorized. Please follow all mission instructions. Your cooperation is appreciated."
 horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="slide" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=928698]
+[node name="awaitingInput" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=822420482]
 layout_mode = 0
-offset_left = 1565.0
-offset_top = 23.0
-offset_right = 1824.0
-offset_bottom = 55.0
+offset_left = 1244.0
+offset_top = 391.0
+offset_right = 1640.0
+offset_bottom = 422.0
 theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
 theme_override_font_sizes/font_size = 30
-text = "06/07"
+text = "TRANSMISSION IN PROGRESS..."
 
-[node name="awaitingInput" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=1146484866]
-layout_mode = 0
-offset_left = 1387.0
-offset_top = 214.0
-offset_right = 1663.0
-offset_bottom = 245.0
-theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
-theme_override_fonts/font = ExtResource("121_bpqru")
-theme_override_font_sizes/font_size = 30
-text = "AWAITING INPUT..."
-
-[node name="AssistantName" type="Label" parent="Artifact Interaction/DialogueBox" unique_id=347131264]
+[node name="AssistantName" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=907314954]
 layout_mode = 0
 offset_left = 148.0
 offset_top = 25.0
@@ -5820,39 +6358,556 @@ theme_override_fonts/font = ExtResource("121_bpqru")
 theme_override_font_sizes/font_size = 30
 text = "ONBOARD ASSISTANT"
 
-[node name="skipTut" type="Button" parent="Artifact Interaction" unique_id=2136779987]
+[node name="missionStatus2" type="Label" parent="MissionUI/BriefingPanel/DialogueBox" unique_id=1022586996]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.085
-anchor_top = 0.92200005
-anchor_right = 0.085
-anchor_bottom = 0.92200005
-offset_left = 0.80000305
-offset_top = 0.2399292
-offset_right = 220.8
-offset_bottom = 39.23993
-theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+anchor_left = 0.033
+anchor_top = 0.056
+anchor_right = 0.033
+anchor_bottom = 0.056
+offset_left = 1213.89
+offset_top = -20.920002
+offset_right = 1587.89
+offset_bottom = 11.079998
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
 theme_override_fonts/font = ExtResource("121_bpqru")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
-theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
-text = "SKIP TUTORIAL"
+text = "● RECOVERY MISSION ACTIVE"
 
-[node name="TextureRect" type="TextureRect" parent="Artifact Interaction" unique_id=727883513]
+[node name="TextureRect" type="TextureRect" parent="MissionUI/BriefingPanel" unique_id=1852234677]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 137.0
-offset_top = -265.0
-offset_right = 306.0
-offset_bottom = -218.0
+offset_left = 120.0
+offset_top = -710.0
+offset_right = 289.0
+offset_bottom = -663.0
 grow_vertical = 0
 texture = ExtResource("122_qa5uj")
 expand_mode = 1
 
-[node name="lightPanel" parent="." unique_id=1181497856 instance=ExtResource("126_ojbul")]
-transform = Transform3D(2, 0, 0, 0, -1.9864082, 0.23277129, 0, -0.23277129, -1.9864082, 1.0080462, 7.2553287, -10.715676)
+[node name="AssistantPanel" type="Control" parent="MissionUI" unique_id=470647741]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="MissionUI/AssistantPanel" unique_id=1470365725]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.065000005
+anchor_top = 0.73600006
+anchor_right = 0.93600005
+anchor_bottom = 0.98100007
+offset_left = -0.8000107
+offset_top = 0.11993408
+offset_right = -0.12011719
+offset_bottom = -0.48010254
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="TextureRect" type="TextureRect" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=458491759]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.057000004
+anchor_right = 0.09900001
+anchor_bottom = 0.23500001
+offset_left = -4.0
+offset_top = -0.04800129
+offset_right = -0.62701416
+offset_bottom = -0.04000473
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=1863171681]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019000001
+anchor_top = 0.24200001
+anchor_right = 0.293
+anchor_bottom = 0.43600002
+offset_left = -0.78700256
+offset_top = 0.1119957
+offset_right = 0.8109741
+offset_bottom = -0.104003906
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "RECOVERY CONFIRMED"
+horizontal_alignment = 1
+
+[node name="DialogueText" type="Label" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=1001137873]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.022000002
+anchor_top = 0.45800003
+anchor_right = 0.022000002
+anchor_bottom = 0.45800003
+offset_left = 0.19399643
+offset_top = 0.08798981
+offset_right = 1624.194
+offset_bottom = 95.08799
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Artifact recovered successfully. Please proceed to the next location."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ArtifactCount" type="Label" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=652974377]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85700005
+anchor_top = 0.80300003
+anchor_right = 0.984
+anchor_bottom = 0.92
+offset_left = 0.2388916
+offset_top = 0.0079956055
+offset_right = 0.76794434
+offset_bottom = 0.11999512
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ARTIFACT 01/10"
+
+[node name="AssistantName" type="Label" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=868215229]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08800001
+anchor_top = 0.095000006
+anchor_right = 0.24300002
+anchor_bottom = 0.21200001
+offset_left = 0.7759857
+offset_top = -0.08000183
+offset_right = 0.46096802
+offset_bottom = 0.03199768
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD ASSISTANT"
+
+[node name="SignalStatus" type="Label" parent="MissionUI/AssistantPanel/DialogueBox" unique_id=1000163]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.846
+anchor_top = 0.083000004
+anchor_right = 0.984
+anchor_bottom = 0.337
+offset_left = -0.35803223
+offset_top = 0.087984085
+offset_right = 0.76794434
+offset_bottom = 0.031982422
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "● ONLINE"
+autowrap_mode = 3
+
+[node name="UnknownTransmissionPanel" type="Control" parent="MissionUI" unique_id=1310739235]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="Panel" parent="MissionUI/UnknownTransmissionPanel" unique_id=1239361273]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.065000005
+anchor_top = 0.73600006
+anchor_right = 0.93600005
+anchor_bottom = 0.98100007
+offset_left = -0.8000107
+offset_top = 0.11993408
+offset_right = -0.12011719
+offset_bottom = -37.480103
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="TextureRect" type="TextureRect" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1830792618]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.057000004
+anchor_right = 0.09900001
+anchor_bottom = 0.23500001
+offset_left = -4.0
+offset_top = -0.04800129
+offset_right = -0.62701416
+offset_bottom = -0.04000473
+grow_vertical = 0
+texture = ExtResource("122_qa5uj")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1937096908]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019000001
+anchor_top = 0.24200001
+anchor_right = 0.293
+anchor_bottom = 0.43600002
+offset_left = -0.78700256
+offset_top = 0.1119957
+offset_right = 0.8109741
+offset_bottom = -0.104003906
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "RECOVERY CONFIRMED"
+horizontal_alignment = 1
+
+[node name="DialogueText" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1521038697]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.021000002
+anchor_top = 0.32200003
+anchor_right = 0.98
+anchor_bottom = 0.76900005
+offset_left = -0.13300323
+offset_top = -0.008010864
+offset_right = -0.54003906
+offset_bottom = -0.016021729
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+text = "Hello? Can anyone hear me?  Listen to me. We were sent to recover the artifacts, too. 
+They're not artifacts. They're pieces of something. If you collect all ten, it'll..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ArtifactCount" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1420562182]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85700005
+anchor_top = 0.80300003
+anchor_right = 0.984
+anchor_bottom = 0.92
+offset_left = 0.2388916
+offset_top = 0.0079956055
+offset_right = 0.76794434
+offset_bottom = 0.11999512
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ARTIFACT 01/10"
+
+[node name="AssistantName" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=412993342]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.093
+anchor_right = 0.215
+anchor_bottom = 0.21200001
+offset_left = 0.82899857
+offset_top = -0.11098671
+offset_right = -0.6950073
+offset_bottom = 3.876011
+theme_override_colors/font_color = Color(0.83137256, 0.7058824, 0.36078432, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "UNKNOWN TRANSMISSION"
+
+[node name="SignalStatus" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=763873141]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.846
+anchor_top = 0.083000004
+anchor_right = 0.984
+anchor_bottom = 0.337
+offset_left = -0.35803223
+offset_top = 0.087984085
+offset_right = 0.76794434
+offset_bottom = 0.031982422
+theme_override_colors/font_color = Color(0.83137256, 0.7058824, 0.36078432, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "UNAUTHORIZED"
+autowrap_mode = 3
+
+[node name="BriefingTimer" type="Timer" parent="MissionUI" unique_id=212064040]
+wait_time = 15.0
+one_shot = true
+
+[node name="AssistantTimer" type="Timer" parent="MissionUI" unique_id=115503078]
+wait_time = 8.0
+one_shot = true
+
+[node name="AssistantVoice" type="AudioStreamPlayer" parent="MissionUI" unique_id=1214076017]
+
+[node name="PauseUI" type="CanvasLayer" parent="." unique_id=1829426110]
+visible = false
+script = ExtResource("129_cq6j6")
+
+[node name="PausePanel" type="Control" parent="PauseUI" unique_id=1250534845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueBox" type="Panel" parent="PauseUI/PausePanel" unique_id=236310116]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28100002
+anchor_top = 0.16700001
+anchor_right = 0.74100006
+anchor_bottom = 0.731
+offset_left = 0.47998047
+offset_top = -0.36001587
+offset_right = -0.7200928
+offset_bottom = 0.52001953
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="lines" type="Label" parent="PauseUI/PausePanel/DialogueBox" unique_id=1976350396]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.40600002
+anchor_top = 0.046000004
+anchor_right = 1.4070001
+anchor_bottom = 0.16900001
+offset_left = -0.22399902
+offset_top = -0.07900047
+offset_right = 0.32788086
+offset_bottom = 0.254982
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 50
+text = "__________________________________"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="PauseUI/PausePanel/DialogueBox" unique_id=1141237062]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.009000001
+anchor_top = 0.21700001
+anchor_right = 1.0
+anchor_bottom = 0.395
+offset_left = 0.06201458
+offset_top = -14.37001
+offset_right = -16.747986
+offset_bottom = 0.049987793
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 60
+text = "MISSION PAUSED
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="finalMissionTop" type="Label" parent="PauseUI/PausePanel/DialogueBox" unique_id=1902510404]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.025
+anchor_right = 0.984
+anchor_bottom = 0.061000004
+offset_left = 13.0
+offset_top = -0.22500038
+offset_right = 0.33599854
+offset_bottom = 0.21099472
+theme_override_colors/font_color = Color(0.63204885, 0.9776512, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "ONBOARD CONTROL SYSTEM                                             PAUSED"
+horizontal_alignment = 1
+
+[node name="Esc" type="Label" parent="PauseUI/PausePanel/DialogueBox" unique_id=771245037]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.83000004
+anchor_right = 1.0
+anchor_bottom = 0.88000005
+offset_left = 9.0
+offset_top = -0.3000183
+offset_right = -17.776001
+offset_bottom = 0.19995117
+theme_override_colors/font_color = Color(0.98, 0.98, 0.98, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 30
+text = "PRESS ESC TO RESUME"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="PauseUI/PausePanel/DialogueBox" unique_id=1542901898]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10993201
+anchor_top = 0.34100002
+anchor_right = 0.86600006
+anchor_bottom = 0.462
+offset_left = -6.960022
+offset_top = -0.010009766
+offset_right = -0.35009766
+offset_bottom = -0.038085938
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "RESUME MISSION
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Return" type="Button" parent="PauseUI/PausePanel/DialogueBox" unique_id=326468213]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10766444
+anchor_top = 0.53552777
+anchor_right = 0.86300004
+anchor_bottom = 0.632
+offset_left = -6.960022
+offset_top = -14.671936
+offset_right = 0.29595947
+offset_bottom = 0.26193237
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "RETURN TO MAIN MENU
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="PauseUI/PausePanel/DialogueBox" unique_id=746907842]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.101
+anchor_top = 0.679
+anchor_right = 0.86151254
+anchor_bottom = 0.795
+offset_left = -0.08198547
+offset_top = -0.19000244
+offset_right = 2.6079712
+offset_bottom = -0.16809082
+theme_override_colors/font_color = Color(0.6313726, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("121_bpqru")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_keubo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bppv6")
+text = "QUIT GAME
+
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="BriefingTimer" type="Timer" parent="PauseUI" unique_id=1320766815]
+wait_time = 15.0
+one_shot = true
+
+[node name="AssistantTimer" type="Timer" parent="PauseUI" unique_id=1602550799]
+wait_time = 8.0
+one_shot = true
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="PauseUI" unique_id=588994330]
+stream = ExtResource("137_km11r")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer3D" parent="." unique_id=2022654776]
+stream = ExtResource("129_4jsdc")
+volume_db = -20.0
+autoplay = true
+
+[node name="HorrorEvents" type="Node" parent="." unique_id=738602845]
+script = ExtResource("128_pwpb3")
+
+[node name="KnockingLeft" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=237857842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.615357, 0, -9.163974)
+stream = ExtResource("130_y0pwx")
+volume_db = -15.0
+max_distance = 20.0
+
+[node name="KnockingRight" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=673719227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.672285, 0, -6.0018272)
+stream = ExtResource("131_vk0x6")
+volume_db = -15.0
+max_distance = 20.0
+
+[node name="RadioStatic" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=1285491982]
+stream = ExtResource("125_ouew5")
+volume_db = -22.0
+
+[node name="UnknownVoice" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=1121288833]
+stream = ExtResource("132_vu8bs")
+volume_db = -5.0
+
+[node name="TransmissionCutOff" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=684792091]
+stream = ExtResource("125_ouew5")
+volume_db = -8.0
+
+[node name="ExternalFigure" type="Node3D" parent="HorrorEvents" unique_id=411105930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99400854, 0)
+visible = false
+
+[node name="CreatureModel" parent="HorrorEvents/ExternalFigure" unique_id=1794134741 instance=ExtResource("133_n7kqb")]
+transform = Transform3D(11, 0, 0, 0, 10.993378, -0.38164026, 0, 0.38164026, 10.993378, 1.1454415, -3.6710782, -14.209318)
+
+[node name="ScrapingSound" type="AudioStreamPlayer3D" parent="HorrorEvents/ExternalFigure" unique_id=1124547453]
+stream = ExtResource("134_ww7a8")
+
+[node name="LegsPosition" type="Marker3D" parent="HorrorEvents" unique_id=1096794639]
+transform = Transform3D(11, 0, 0, 0, 10.993378, -0.38164026, 0, 0.38164026, 10.993378, -0.431, 7.195, -0.302)
+
+[node name="TorsoPosition" type="Marker3D" parent="HorrorEvents" unique_id=951392996]
+transform = Transform3D(11, 0, 0, 0, 10.993378, -0.38164026, 0, 0.38164026, 10.993378, 0.169, 1.195, 0.098)
+
+[node name="HeadPosition" type="Marker3D" parent="HorrorEvents" unique_id=863390365]
+transform = Transform3D(11, 0, 0, 0, 10.993378, -0.38164026, 0, 0.38164026, 10.993378, -0.031, -1.005, 0.898)
+
+[node name="HorrorOverlay" type="CanvasLayer" parent="HorrorEvents" unique_id=1346239915]
+layer = 100
+
+[node name="Blackout" type="ColorRect" parent="HorrorEvents/HorrorOverlay" unique_id=237828274]
+visible = false
+anchors_preset = -1
+anchor_right = 1.029
+anchor_bottom = 1.09
+offset_right = 0.3199463
+offset_bottom = -0.20007324
+color = Color(0, 0, 0, 1)
+
+[node name="RobotNoise" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=473852069]
+stream = ExtResource("135_26qiu")
+
+[node name="HeavyImpact1" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=549084835]
+stream = ExtResource("136_5mpka")
+
+[node name="HeavyImpact2" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=212371876]
+stream = ExtResource("137_cq6j6")
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=1203234168]
+stream = ExtResource("135_ytuir")
+max_distance = 10.0
+panning_strength = 1.5
+
+[node name="Breathing" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=2031135303]
+stream = ExtResource("136_7imkk")
+max_distance = 10.0
+panning_strength = 1.5
+
+[node name="PowerDown" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=1670346171]
+stream = ExtResource("137_km11r")
+
+[node name="PowerUp" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=805437747]
+stream = ExtResource("137_km11r")
+
+[node name="PowerStatic" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=1176619708]
+stream = ExtResource("138_j5mn3")
+
+[node name="EmergencyAlarm" type="AudioStreamPlayer3D" parent="HorrorEvents" unique_id=749374641]
+stream = ExtResource("142_dmalv")
 
 [connection signal="circle_created" from="SubViewport/MapUi" to="IntroductionUI" method="_on_map_ui_circle_created"]
 [connection signal="pressed" from="IntroductionUI/IntroPanel/Learn" to="IntroductionUI" method="_on_learn_pressed"]
@@ -5874,3 +6929,12 @@ transform = Transform3D(2, 0, 0, 0, -1.9864082, 0.23277129, 0, -0.23277129, -1.9
 [connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/begin" to="IntroductionUI" method="_on_tutorial_complete_pressed"]
 [connection signal="finished" from="IntroductionUI/AssistantVoice" to="IntroductionUI" method="_on_assistant_voice_finished"]
 [connection signal="timeout" from="IntroductionUI/VoiceTimer" to="IntroductionUI" method="_on_voice_timer_timeout"]
+[connection signal="pressed" from="MissionUI/EndingPanel/DialogueBox/Return" to="IntroductionUI" method="_on_learn_pressed"]
+[connection signal="pressed" from="MissionUI/EndingPanel/DialogueBox/Return" to="MissionUI" method="_on_return_pressed"]
+[connection signal="timeout" from="MissionUI/BriefingTimer" to="MissionUI" method="_on_briefing_timer_timeout"]
+[connection signal="timeout" from="MissionUI/AssistantTimer" to="MissionUI" method="_on_assistant_timer_timeout"]
+[connection signal="pressed" from="PauseUI/PausePanel/DialogueBox/Resume" to="PauseUI" method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseUI/PausePanel/DialogueBox/Return" to="PauseUI" method="_on_return_pressed"]
+[connection signal="pressed" from="PauseUI/PausePanel/DialogueBox/Quit" to="PauseUI" method="_on_quit_pressed"]
+[connection signal="timeout" from="PauseUI/BriefingTimer" to="PauseUI" method="_on_briefing_timer_timeout"]
+[connection signal="timeout" from="PauseUI/AssistantTimer" to="PauseUI" method="_on_assistant_timer_timeout"]

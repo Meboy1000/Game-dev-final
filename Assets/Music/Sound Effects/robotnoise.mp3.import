@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d4bp2aj3osmlk"
+path="res://.godot/imported/robotnoise.mp3-4d2c10520228da46ac8bd806a26f37a7.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Sound Effects/robotnoise.mp3"
+dest_files=["res://.godot/imported/robotnoise.mp3-4d2c10520228da46ac8bd806a26f37a7.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
