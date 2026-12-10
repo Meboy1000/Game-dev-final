@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://duw884jp1ety8"]
+
+[ext_resource type="PackedScene" uid="uid://vi6yge4brupc" path="res://Assets/Models/drone.glb" id="1_orrha"]
+
+[node name="Drone" type="Node3D" unique_id=1392351722]
+
+[node name="Sketchfab_Scene" parent="." unique_id=567950075 instance=ExtResource("1_orrha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21621215, 0.26569855, -0.040061235)

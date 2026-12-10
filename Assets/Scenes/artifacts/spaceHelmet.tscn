@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bh52txq8wpp7q"]
+
+[ext_resource type="PackedScene" uid="uid://ck80x3n3fhgu3" path="res://Assets/Models/ScifiSpaceHelmet.fbx" id="1_iaahl"]
+[ext_resource type="Texture2D" uid="uid://cayq6s1g3ns5r" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_bcolor.png" id="2_1ag4l"]
+[ext_resource type="Texture2D" uid="uid://dgcxlopll783m" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_emis.png" id="3_hcgos"]
+[ext_resource type="Texture2D" uid="uid://kxlmakyx6y5v" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_height.png" id="3_kwsnj"]
+[ext_resource type="Texture2D" uid="uid://uy2oq3ddsuwt" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_metal.png" id="4_hcgos"]
+[ext_resource type="Texture2D" uid="uid://b7vhtsmhfo4oq" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_norm.png" id="5_o4ohu"]
+[ext_resource type="Texture2D" uid="uid://bw2a1dtu6lsdg" path="res://textures/Textures/helmet/Textures/1k/ScifiSpaceHelmet_rough.png" id="6_gtwh5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caof1"]
+albedo_texture = ExtResource("2_1ag4l")
+metallic = 1.0
+metallic_texture = ExtResource("4_hcgos")
+roughness_texture = ExtResource("6_gtwh5")
+emission_enabled = true
+emission_texture = ExtResource("3_hcgos")
+normal_enabled = true
+normal_texture = ExtResource("5_o4ohu")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_kwsnj")
+
+[node name="SpaceHelmet" type="Node2D" unique_id=1669359391]
+
+[node name="ScifiSpaceHelmet" parent="." unique_id=602718254 instance=ExtResource("1_iaahl")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.012090564, 0.123907566, 0.025487512)
+
+[node name="ScifiSpaceHelmet" parent="ScifiSpaceHelmet" index="0" unique_id=1671760643]
+surface_material_override/0 = SubResource("StandardMaterial3D_caof1")
+
+[editable path="ScifiSpaceHelmet"]

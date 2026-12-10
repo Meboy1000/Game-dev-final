@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dm5bd78n8q2k0"]
+
+[ext_resource type="ArrayMesh" uid="uid://fffnam23dtpv" path="res://Assets/Models/Dragonegg.obj" id="1_kx78k"]
+[ext_resource type="Texture2D" uid="uid://d2yhqqaveko0k" path="res://textures/Textures/Egg/DragoneggBaseColor.png" id="2_er7ti"]
+[ext_resource type="Texture2D" uid="uid://b3o7px4wpgln" path="res://textures/Textures/Egg/DragoneggNormal.png" id="3_5ojm6"]
+[ext_resource type="Texture2D" uid="uid://c7bxchumh3ks8" path="res://textures/Textures/Egg/DragoneggRoughness.png" id="4_cn8k3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbyc6"]
+albedo_texture = ExtResource("2_er7ti")
+roughness_texture = ExtResource("4_cn8k3")
+normal_enabled = true
+normal_texture = ExtResource("3_5ojm6")
+
+[node name="AlienEgg" type="Node3D" unique_id=1563308301]
+
+[node name="Dragonegg" type="MeshInstance3D" parent="." unique_id=2133645164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16629934, 0.67385054, 0.3916062)
+mesh = ExtResource("1_kx78k")
+surface_material_override/0 = SubResource("StandardMaterial3D_hbyc6")

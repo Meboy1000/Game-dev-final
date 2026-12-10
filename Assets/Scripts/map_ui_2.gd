@@ -1,5 +1,6 @@
 extends Control
 
+signal circle_created(radius: float)
 var camera_pos := Vector2.ZERO   # World coordinate at the screen center
 var zoom := 2.0                  # Pixels per world unit multiplier
 var dragging := false
@@ -27,6 +28,7 @@ var ship_pos: Vector2
 func _ready():
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	queue_redraw()
+	print("MAP SCRIPT ACTIVE")
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -40,6 +42,7 @@ func updateship(pos: Vector2):
 
 			
 func _gui_input(event: InputEvent) -> void:
+	print("MAP INPUT RECIEVED")
 	if event is InputEventMouseButton:
 		# Middle mouse: pan
 		if event.button_index == MOUSE_BUTTON_MIDDLE:
@@ -72,6 +75,8 @@ func _gui_input(event: InputEvent) -> void:
 						"radius": final_radius,
 						"edge": mouse_world
 					})
+					circle_created.emit(final_radius)
+					print("Circle radius: ", final_radius)
 
 				current_state = State.WAITING
 

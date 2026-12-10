@@ -14,8 +14,10 @@ var radioscene
 @export var signalpath: String
 
 func _ready() -> void:
-	mapscene = get_child(-2).get_child(0)
-	radioscene = get_child(-1).get_child(0)
+	#mapscene = get_child(-2).get_child(0)
+	#radioscene = get_child(-1).get_child(0)
+	mapscene = $SubViewport/MapUi
+	radioscene = $SubViewport2/Radio
 	localpos.connect(mapscene.updateship)
 	localpos.connect(radioscene.update_distances)
 	loadposition.connect(mapscene.loadpositions)
@@ -54,4 +56,6 @@ func loadtheboat(mapdata: Array) -> void:
 		elif sig.type == "signal":
 			loadposition.emit(signalpath, sig.position)
 	load_radio.emit(dict)
-			
+
+func _on_learn_pressed() -> void:
+	pass # Replace with function body.

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cim22ynakwd3v"]
+
+[ext_resource type="PackedScene" uid="uid://btdct6p2wda7b" path="res://Assets/Models/Asteroid_1e_LOD.fbx" id="1_tffjc"]
+[ext_resource type="Texture2D" uid="uid://dm8luigv638xn" path="res://textures/Textures/asteroid2/Asteroid1e_Color_2K.png" id="2_g0bud"]
+[ext_resource type="Texture2D" uid="uid://4tg7u24g4xv2" path="res://textures/Textures/asteroid2/Asteroid1e_Metalness_2K.png" id="3_xypm1"]
+[ext_resource type="Texture2D" uid="uid://cblwhcs11h8fx" path="res://textures/Textures/asteroid2/Asteroid1e_NormalDirctX_2K.png" id="4_iv3d2"]
+[ext_resource type="Texture2D" uid="uid://0upcmadevb2h" path="res://textures/Textures/asteroid2/Asteroid1e_Roughness_2K.png" id="5_l2hvw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24mne"]
+albedo_texture = ExtResource("2_g0bud")
+metallic = 1.0
+metallic_texture = ExtResource("3_xypm1")
+roughness_texture = ExtResource("5_l2hvw")
+normal_enabled = true
+normal_texture = ExtResource("4_iv3d2")
+
+[node name="Asteroid2" type="Node2D" unique_id=349917761]
+
+[node name="Asteroid_1e_LOD" parent="." unique_id=1282852573 instance=ExtResource("1_tffjc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27417088, 1.1920929e-07, -0.32439876)
+
+[node name="Asteroid_1e_LOD0" parent="Asteroid_1e_LOD" index="0" unique_id=1063546850]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[node name="Asteroid_1e_LOD1" parent="Asteroid_1e_LOD" index="1" unique_id=1801563252]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[node name="Asteroid_1e_LOD2" parent="Asteroid_1e_LOD" index="2" unique_id=262173378]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[node name="Asteroid_1e_LOD3" parent="Asteroid_1e_LOD" index="3" unique_id=80940949]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[node name="Asteroid_1e_LOD4" parent="Asteroid_1e_LOD" index="4" unique_id=1659604115]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[node name="Asteroid_1e_LOD5" parent="Asteroid_1e_LOD" index="5" unique_id=2100605038]
+surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
+
+[editable path="Asteroid_1e_LOD"]

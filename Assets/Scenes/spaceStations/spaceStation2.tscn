@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cx6ul7x7xib4u"]
+
+[ext_resource type="PackedScene" uid="uid://cok8bfka5x4n3" path="res://Assets/Models/giant_round_spacestation_by_jungle_jim.glb" id="1_36rjg"]
+
+[node name="SpaceStation2" type="Node3D" unique_id=1529462126]
+
+[node name="Sketchfab_Scene" parent="." unique_id=2138680738 instance=ExtResource("1_36rjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771611, 8.758774, -0.9938011)
