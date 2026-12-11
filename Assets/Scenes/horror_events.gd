@@ -5,6 +5,10 @@ var normal_light_energy: float = 1.
 var persistent_outages: bool = false
 var damaged_light_energy: float = 1.0
 var critical_failure_active: bool = false
+var fog_tween: Tween
+var internal_presence_active: bool = false
+var shake_active: bool = false
+var vibration_active: bool = false
 
 func trigger_event(count: int) -> void:
 	if count not in [3, 4, 5, 7, 9, 10]:
@@ -175,55 +179,52 @@ func event_flickering() -> void:
 	var light = $"../spacecraft/OmniLight3D"
 
 	var original_volume = music.volume_db
-	var original_energy = light.light_energy
+	normal_light_energy = light.light_energy
 
 	var fade = create_tween()
 	fade.tween_property(music, "volume_db", -35.0, 2.0)
 	await fade.finished
-	$PowerStatic.volume_db = -15.0
+
+	$PowerStatic.volume_db = -28.0
 	$PowerStatic.play()
 
-	var original_left = $KnockingLeft.volume_db
-	var original_right = $KnockingRight.volume_db
-
-	$KnockingLeft.volume_db = -3.0
-	$KnockingRight.volume_db = -3.0
-
 	for i in range(6):
-		var sound = [$KnockingLeft, $KnockingRight].pick_random()
+		play_aggressive_knock()
 
-		sound.stop()
-		sound.pitch_scale = randf_range(0.8, 1.0)
-		sound.play()
-
-		light.light_energy = original_energy * 0.15
+		light.light_energy = normal_light_energy * 0.15
 
 		await get_tree().create_timer(randf_range(0.4, 0.8), false).timeout
 
-		light.light_energy = original_energy
+		light.light_energy = normal_light_energy
 
 		await get_tree().create_timer(randf_range(1.0, 2.5), false).timeout
-
-	light.light_energy = original_energy
-
-	$KnockingLeft.volume_db = original_left
-	$KnockingRight.volume_db = original_right
 
 	await get_tree().create_timer(3.0, false).timeout
 
 	$"../MissionUI".show_artifact_message(7)
-	ambient_flickering()
 
-	await get_tree().create_timer(8.0, false).timeout
+	while $"../MissionUI/AssistantPanel".visible:
+		await get_tree().create_timer(0.1, false).timeout
+
+	$PowerStatic.volume_db = -15.0
+
+	ambient_flickering()
 
 	var restore = create_tween()
 	restore.tween_property(music, "volume_db", original_volume, 2.0)
-
+	
 func event_internal_presence() -> void:
 	var light = $"../spacecraft/OmniLight3D"
 	var music = $"../BackgroundMusic"
 
 	persistent_flicker = false
+	internal_presence_active = true
+
+	$KnockingLeft.stop()
+	$KnockingRight.stop()
+
+	clear_breathing_fog()
+
 	light.light_energy = normal_light_energy
 	damaged_light_energy = normal_light_energy * 0.4
 
@@ -231,25 +232,37 @@ func event_internal_presence() -> void:
 	fade.tween_property(music, "volume_db", -80.0, 2.0)
 	await fade.finished
 
+	if not internal_presence_active:
+		return
+
 	music.stop()
 
 	var outages = randi_range(3, 5)
 
 	for i in range(outages):
+		if not internal_presence_active:
+			return
+
 		$PowerStatic.volume_db = -12.0
 
 		if not $PowerStatic.playing:
 			$PowerStatic.play()
 
-		await internal_sounds(randf_range(2.0, 10.0))
+		await internal_sounds(randf_range(3.0, 7.0))
+
+		if not internal_presence_active:
+			return
 
 		$Footsteps.stop()
 		$Breathing.stop()
+		clear_breathing_fog()
 
 		$PowerDown.play()
 
 		await get_tree().create_timer(0.8, false).timeout
-		$PowerStatic.volume_db = -10.0
+
+		if not internal_presence_active:
+			return
 
 		$PowerDown.stop()
 		$PowerStatic.stop()
@@ -257,30 +270,46 @@ func event_internal_presence() -> void:
 
 		await get_tree().create_timer(randf_range(2.0, 6.0), false).timeout
 
+		if not internal_presence_active:
+			return
+
 		$PowerUp.play()
 		light.light_energy = damaged_light_energy
 
-		$PowerStatic.volume_db = -12.0
 		$PowerStatic.play()
 
 		await get_tree().create_timer(1.0, false).timeout
+
+		if not internal_presence_active:
+			return
 
 		$PowerUp.stop()
 
 	$"../MissionUI".show_artifact_message(8)
 
+	while $"../MissionUI/AssistantPanel".visible:
+		await get_tree().create_timer(0.1, false).timeout
+
+		if not internal_presence_active:
+			return
+
 	persistent_outages = true
 	ambient_power_outages()
 	
 func event_system_failure() -> void:
+	internal_presence_active = false
 	persistent_outages = false
 	persistent_flicker = false
+
+	clear_breathing_fog()
 
 	$PowerDown.stop()
 	$PowerUp.stop()
 	$PowerStatic.stop()
 	$Footsteps.stop()
 	$Breathing.stop()
+	$KnockingLeft.stop()
+	$KnockingRight.stop()
 	$"../BackgroundMusic".stop()
 
 	var light = $"../spacecraft/OmniLight3D"
@@ -306,6 +335,7 @@ func event_system_failure() -> void:
 
 	critical_impacts()
 	emergency_light_pulse()
+	camera_vibration()
 
 	await get_tree().create_timer(8.0, false).timeout
 
@@ -313,6 +343,8 @@ func event_system_failure() -> void:
 		$"../MissionUI".show_artifact_message(9)
 	
 func event_final_breakdown() -> void:
+	vibration_active = false
+	shake_active = false
 	var light = $"../spacecraft/OmniLight3D"
 	var emergency = $"../spacecraft/EmergencyLight"
 	var ui = $"../MissionUI"
@@ -447,7 +479,6 @@ func _input(event: InputEvent) -> void:
 func ambient_flickering() -> void:
 	var light = $"../spacecraft/OmniLight3D"
 
-	normal_light_energy = light.light_energy
 	persistent_flicker = true
 
 	while persistent_flicker:
@@ -456,9 +487,17 @@ func ambient_flickering() -> void:
 		if not persistent_flicker:
 			return
 
-		light.light_energy = normal_light_energy * randf_range(0.55, 0.8)
+		if randf() < 0.4:
+			play_aggressive_knock()
 
-		await get_tree().create_timer(randf_range(0.3, 0.6), false).timeout
+			light.light_energy = normal_light_energy * 0.15
+
+			await get_tree().create_timer(randf_range(0.4, 0.8), false).timeout
+
+		else:
+			light.light_energy = normal_light_energy * randf_range(0.55, 0.8)
+
+			await get_tree().create_timer(randf_range(0.3, 0.6), false).timeout
 
 		if not persistent_flicker:
 			return
@@ -468,24 +507,37 @@ func ambient_flickering() -> void:
 func internal_sounds(duration: float) -> void:
 	var elapsed = 0.0
 
-	while elapsed < duration:
+	while elapsed < duration and internal_presence_active:
 		var delay = randf_range(0.5, 2.0)
 		delay = minf(delay, duration - elapsed)
 
 		await get_tree().create_timer(delay, false).timeout
+
 		elapsed += delay
 
-		if elapsed >= duration:
-			break
+		if elapsed >= duration or not internal_presence_active:
+			return
 
 		var sound = [$Footsteps, $Breathing].pick_random()
-
+		if sound.playing:
+			continue
 		sound.stop()
 		randomize_sound_position(sound)
 
-		sound.volume_db = randf_range(-12.0, -3.0)
-		sound.pitch_scale = randf_range(0.85, 1.1)
+		if sound == $Footsteps:
+			sound.volume_db = randf_range(-8.0, -2.0)
+		else:
+			sound.volume_db = randf_range(-5.0, 0.0)
+
+		if sound == $Breathing:
+			sound.pitch_scale = randf_range(0.7, 0.9)
+		else:
+			sound.pitch_scale = randf_range(0.85, 1.1)
 		sound.play()
+
+		if sound == $Breathing:
+			breathing_fog()
+			
 		
 func randomize_sound_position(sound: AudioStreamPlayer3D) -> void:
 	var camera = get_viewport().get_camera_3d()
@@ -507,7 +559,7 @@ func randomize_sound_position(sound: AudioStreamPlayer3D) -> void:
 func ambient_power_outages() -> void:
 	var light = $"../spacecraft/OmniLight3D"
 
-	while persistent_outages:
+	while persistent_outages and internal_presence_active:
 		light.light_energy = damaged_light_energy
 
 		$PowerStatic.volume_db = -18.0
@@ -515,16 +567,20 @@ func ambient_power_outages() -> void:
 		if not $PowerStatic.playing:
 			$PowerStatic.play()
 
-		await get_tree().create_timer(randf_range(5.0, 12.0), false).timeout
+		await internal_sounds(randf_range(5.0, 12.0))
 
-		if not persistent_outages:
+		if not persistent_outages or not internal_presence_active:
 			return
+
+		$Footsteps.stop()
+		$Breathing.stop()
+		clear_breathing_fog()
 
 		$PowerDown.play()
 
 		await get_tree().create_timer(0.8, false).timeout
 
-		if not persistent_outages:
+		if not persistent_outages or not internal_presence_active:
 			return
 
 		$PowerDown.stop()
@@ -533,7 +589,7 @@ func ambient_power_outages() -> void:
 
 		await get_tree().create_timer(randf_range(2.0, 5.0), false).timeout
 
-		if not persistent_outages:
+		if not persistent_outages or not internal_presence_active:
 			return
 
 		$PowerUp.play()
@@ -542,7 +598,7 @@ func ambient_power_outages() -> void:
 
 		await get_tree().create_timer(1.0, false).timeout
 
-		if not persistent_outages:
+		if not persistent_outages or not internal_presence_active:
 			return
 
 		$PowerUp.stop()
@@ -561,6 +617,8 @@ func critical_impacts() -> void:
 		sound.volume_db = randf_range(-5.0, -1.0)
 		sound.pitch_scale = randf_range(0.85, 1.05)
 		sound.play()
+
+		camera_shake(randf_range(0.07, 0.12), 1.0)
 
 		await sound.finished
 
@@ -592,3 +650,101 @@ func emergency_light_pulse() -> void:
 		)
 
 		await bright.finished
+
+func camera_shake(strength: float, duration: float) -> void:
+	if shake_active:
+		return
+
+	var camera = get_viewport().get_camera_3d()
+
+	if camera == null:
+		return
+
+	shake_active = true
+
+	var elapsed = 0.0
+
+	while elapsed < duration and shake_active:
+		var intensity = strength * (1.0 - elapsed / duration)
+
+		camera.h_offset = randf_range(-intensity, intensity)
+		camera.v_offset = randf_range(-intensity, intensity)
+
+		await get_tree().create_timer(0.04, false).timeout
+
+		elapsed += 0.04
+
+	camera.h_offset = 0.0
+	camera.v_offset = 0.0
+
+	shake_active = false
+	
+func play_aggressive_knock() -> void:
+	var sound = [$KnockingLeft, $KnockingRight].pick_random()
+
+	sound.stop()
+	sound.volume_db = randf_range(-5.0, -2.0)
+	sound.pitch_scale = randf_range(0.8, 1.0)
+	sound.play()
+
+	camera_shake(0.035, 0.4)
+	
+func breathing_fog() -> void:
+	var fog = $VisualEffects/BreathFog
+
+	if fog_tween != null and fog_tween.is_valid():
+		fog_tween.kill()
+
+	fog.show()
+
+	var breath_duration = $Breathing.stream.get_length()
+	breath_duration /= $Breathing.pitch_scale
+
+	var fade_in = minf(1.2, breath_duration)
+
+	fog_tween = create_tween()
+
+	# Gradually build fog
+	fog_tween.tween_property(
+		fog, "modulate:a", 0.65, fade_in
+	)
+
+	# Keep fog visible while breathing continues
+	fog_tween.tween_interval(
+		maxf(0.0, breath_duration - fade_in)
+	)
+
+	# Gradually clear fog after breathing ends
+	fog_tween.tween_property(
+		fog, "modulate:a", 0.0, 2.5
+	)
+
+	fog_tween.tween_callback(fog.hide)
+
+
+func clear_breathing_fog() -> void:
+	if fog_tween != null and fog_tween.is_valid():
+		fog_tween.kill()
+
+	$VisualEffects/BreathFog.modulate.a = 0.0
+	$VisualEffects/BreathFog.hide()
+
+func camera_vibration() -> void:
+	var camera = get_viewport().get_camera_3d()
+
+	if camera == null:
+		return
+
+	vibration_active = true
+
+	while vibration_active and critical_failure_active:
+		if not shake_active:
+			camera.h_offset = randf_range(-0.003, 0.003)
+			camera.v_offset = randf_range(-0.003, 0.003)
+
+		await get_tree().create_timer(0.06, false).timeout
+
+	if not shake_active:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0
+	
