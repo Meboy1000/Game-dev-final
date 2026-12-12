@@ -50,7 +50,7 @@ func loadtheboat(mapdata: Array) -> void:
 	print("loadingtheboat")
 	var dict = {}
 	for sig in mapdata:
-		dict[sig.name] = {"position": sig.position, "enabled": true}
+		dict[sig.name] = {"position": sig.position, "enabled": true, "type": sig.type}
 		if sig.type == "station":
 			loadposition.emit(stationpath, sig.position)
 		elif sig.type == "signal":

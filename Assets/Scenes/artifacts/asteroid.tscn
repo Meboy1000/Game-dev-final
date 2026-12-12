@@ -14,11 +14,11 @@ roughness_texture = ExtResource("5_unrsl")
 normal_enabled = true
 normal_texture = ExtResource("4_bkqsh")
 
-[node name="Asteroid" type="Node2D" unique_id=44954341]
+[node name="Asteroid" type="Node3D" unique_id=954239183]
 
 [node name="Asteroid_2b" parent="." unique_id=515837276 instance=ExtResource("1_i0ok2")]
 
-[node name="Asteroid_2b" parent="Asteroid_2b" index="0" unique_id=767980317]
+[node name="Asteroid_2b" parent="Asteroid_2b" index="0" unique_id=1267317882]
 material_override = SubResource("StandardMaterial3D_oqka7")
 
 [editable path="Asteroid_2b"]

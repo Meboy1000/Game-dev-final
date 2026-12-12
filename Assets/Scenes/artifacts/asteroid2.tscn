@@ -14,27 +14,27 @@ roughness_texture = ExtResource("5_l2hvw")
 normal_enabled = true
 normal_texture = ExtResource("4_iv3d2")
 
-[node name="Asteroid2" type="Node2D" unique_id=349917761]
+[node name="Asteroid2" type="Node3D" unique_id=1087547837]
 
 [node name="Asteroid_1e_LOD" parent="." unique_id=1282852573 instance=ExtResource("1_tffjc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27417088, 1.1920929e-07, -0.32439876)
 
-[node name="Asteroid_1e_LOD0" parent="Asteroid_1e_LOD" index="0" unique_id=1063546850]
+[node name="Asteroid_1e_LOD0" parent="Asteroid_1e_LOD" index="0" unique_id=1616440265]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
-[node name="Asteroid_1e_LOD1" parent="Asteroid_1e_LOD" index="1" unique_id=1801563252]
+[node name="Asteroid_1e_LOD1" parent="Asteroid_1e_LOD" index="1" unique_id=91330508]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
-[node name="Asteroid_1e_LOD2" parent="Asteroid_1e_LOD" index="2" unique_id=262173378]
+[node name="Asteroid_1e_LOD2" parent="Asteroid_1e_LOD" index="2" unique_id=1332669633]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
-[node name="Asteroid_1e_LOD3" parent="Asteroid_1e_LOD" index="3" unique_id=80940949]
+[node name="Asteroid_1e_LOD3" parent="Asteroid_1e_LOD" index="3" unique_id=160742954]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
-[node name="Asteroid_1e_LOD4" parent="Asteroid_1e_LOD" index="4" unique_id=1659604115]
+[node name="Asteroid_1e_LOD4" parent="Asteroid_1e_LOD" index="4" unique_id=1065548171]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
-[node name="Asteroid_1e_LOD5" parent="Asteroid_1e_LOD" index="5" unique_id=2100605038]
+[node name="Asteroid_1e_LOD5" parent="Asteroid_1e_LOD" index="5" unique_id=1844647682]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")
 
 [editable path="Asteroid_1e_LOD"]

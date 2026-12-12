@@ -3771,6 +3771,7 @@ script = ExtResource("1_ptljw")
 stationpath = "res://Assets/Scenes/Prefabs/station_icon.tscn"
 
 [node name="spacecraft" type="Node3D" parent="." unique_id=1903717983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
 script = ExtResource("1_7oo5u")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="spacecraft" unique_id=1543795057]
@@ -4387,14 +4388,14 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8ia52")
 [node name="SpotLight3D" type="SpotLight3D" parent="spacecraft" unique_id=559263349]
 transform = Transform3D(0.969363, 0, -0.2456326, 0, 1, 0, 0.2456326, 0, 0.969363, -4.435238, 6.5465517, -12.859476)
 light_energy = 1.5
-spot_range = 200.0
+spot_range = 500.0
 spot_attenuation = 0.5
 spot_angle = 22.024563
 spot_angle_attenuation = 0.17075504
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="spacecraft" unique_id=1018575379]
 transform = Transform3D(0.96944535, 0, 0.24530739, 0, 1, 0, -0.24530739, 0, 0.96944535, 4.435, 6.547, -12.859)
-spot_range = 200.0
+spot_range = 500.0
 spot_attenuation = 0.5
 spot_angle = 22.024563
 spot_angle_attenuation = 0.17
@@ -4403,6 +4404,9 @@ spot_angle_attenuation = 0.17
 transform = Transform3D(0.9999798, -0.006368037, -5.995228e-05, -0.0063683186, -0.9999355, -0.009413954, 7.475876e-12, 0.009414146, -0.9999557, 0.53255486, 7.3864794, -4.687708)
 mesh = SubResource("BoxMesh_bj8qy")
 surface_material_override/0 = SubResource("StandardMaterial3D_rxc4x")
+
+[node name="lightPanel" parent="spacecraft" unique_id=1181497856 instance=ExtResource("126_ojbul")]
+transform = Transform3D(2, 0, 0, 0, -1.9864082, 0.23277129, 0, -0.23277129, -1.9864082, 1.6080462, 7.2553287, -10.715676)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1236830788]
 size = Vector2i(1280, 720)
@@ -4418,6 +4422,7 @@ size = Vector2i(1280, 720)
 script = ExtResource("121_0it0d")
 
 [node name="IntroPanel" type="Control" parent="IntroductionUI" unique_id=56689463]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -4527,7 +4532,6 @@ texture = ExtResource("122_qa5uj")
 expand_mode = 1
 
 [node name="TutorialUI" type="Control" parent="IntroductionUI" unique_id=805578067]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -5709,6 +5713,7 @@ stream = ExtResource("125_ouew5")
 volume_db = -35.0
 
 [node name="Artifact Interaction" type="Control" parent="." unique_id=1362371626]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -5851,25 +5856,22 @@ grow_vertical = 0
 texture = ExtResource("122_qa5uj")
 expand_mode = 1
 
-[node name="lightPanel" parent="." unique_id=1181497856 instance=ExtResource("126_ojbul")]
-transform = Transform3D(2, 0, 0, 0, -1.9864082, 0.23277129, 0, -0.23277129, -1.9864082, 1.0080462, 7.2553287, -10.715676)
-
 [connection signal="circle_created" from="SubViewport/MapUi" to="IntroductionUI" method="_on_map_ui_circle_created"]
 [connection signal="pressed" from="IntroductionUI/IntroPanel/Learn" to="IntroductionUI" method="_on_learn_pressed"]
 [connection signal="pressed" from="IntroductionUI/IntroPanel/Begin" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/LookAroundPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/begin" to="IntroductionUI" method="_on_tutorial_complete_pressed"]
 [connection signal="finished" from="IntroductionUI/AssistantVoice" to="IntroductionUI" method="_on_assistant_voice_finished"]

@@ -18,7 +18,8 @@ func _ready() -> void:
 func load_positions(world: Dictionary):
 	signalPositions = world
 	for sig in world.keys():
-		selecter.add_button(sig)
+		if world[sig].type in ["station", "signal"]:
+			selecter.add_button(sig)
 
 
 func change_distances(id: String):

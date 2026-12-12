@@ -25,7 +25,7 @@ func _ready() -> void:
 				print(child.scene)
 				var data = {"pos": child.position, "scene": child.scene}
 				world_objects[name] = data
-				var mapd = {"position": Vector2(data.pos.x, data.pos.z), "type": "station", "name": child.signame}
+				var mapd = {"position": Vector2(data.pos.x, data.pos.z), "type": child.type, "name": child.signame}
 				mapdata.append(mapd)
 	
 

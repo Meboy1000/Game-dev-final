@@ -24,6 +24,7 @@ mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
 scene = "res://Assets/Scenes/Prefabs/signal.tscn"
 signame = "Station A"
+type = "station"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="station" unique_id=1733465424]
 
@@ -35,8 +36,9 @@ shape = SubResource("CylinderShape3D_0lgwq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 128.79132)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/Prefabs/signal.tscn"
+scene = "res://Assets/Scenes/spaceStations/spaceStation10.tscn"
 signame = "Station B"
+type = "station"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="station3" unique_id=48713619]
 
@@ -50,6 +52,7 @@ mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
 scene = "res://Assets/Scenes/Prefabs/signal.tscn"
 signame = "Station C"
+type = "station"
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="station2" unique_id=617726169]
 
@@ -63,10 +66,25 @@ mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
 scene = "res://Assets/Scenes/Prefabs/signal.tscn"
 signame = "Station D"
+type = "station"
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="station4" unique_id=608788837]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="station4/StaticBody3D2" unique_id=1510438088]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact1" type="MeshInstance3D" parent="." unique_id=654753724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.27681, 0, -512.4767)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/asteroid.tscn"
+signame = "Artifact A"
+type = "artifact"
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="artifact1" unique_id=1519444846]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact1/StaticBody3D2" unique_id=850074931]
 transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
 shape = SubResource("CylinderShape3D_uq0r1")
 
