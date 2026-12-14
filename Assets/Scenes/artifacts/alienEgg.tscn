@@ -11,9 +11,75 @@ roughness_texture = ExtResource("4_cn8k3")
 normal_enabled = true
 normal_texture = ExtResource("3_5ojm6")
 
+[sub_resource type="Animation" id="Animation_kx78k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dragonegg:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.41887903)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dragonegg:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_er7ti"]
+resource_name = "spinfloat"
+length = 15.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dragonegg:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.5, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.41887903), Vector3(0, 3.1415927, -0.41887903), Vector3(0, 6.2831855, -0.41887903)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dragonegg:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 7.5, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 5.123684, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ojm6"]
+_data = {
+&"RESET": SubResource("Animation_kx78k"),
+&"spinfloat": SubResource("Animation_er7ti")
+}
+
 [node name="AlienEgg" type="Node3D" unique_id=1563308301]
 
 [node name="Dragonegg" type="MeshInstance3D" parent="." unique_id=2133645164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16629934, 0.67385054, 0.3916062)
+transform = Transform3D(4.567727, 2.0336833, 0, -2.0336833, 4.567727, 0, 0, 0, 5, 0, 0, 0)
 mesh = ExtResource("1_kx78k")
 surface_material_override/0 = SubResource("StandardMaterial3D_hbyc6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1588032856]
+libraries/ = SubResource("AnimationLibrary_5ojm6")
+autoplay = &"spinfloat"

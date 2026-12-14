@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bhw5qsaxgxkra"]
 
-[ext_resource type="Texture2D" uid="uid://cvqckdo4d73ck" path="res://icon.svg" id="1_6sfj6"]
 [ext_resource type="Script" uid="uid://chdf00fxog2xq" path="res://Assets/Scripts/RadioController.gd" id="1_ntkd7"]
 [ext_resource type="Script" uid="uid://54k4rokkacc2" path="res://Assets/Scripts/RadioStationSelecter.gd" id="2_0vqcf"]
 [ext_resource type="PackedScene" uid="uid://dockbm6u18b85" path="res://Assets/Scenes/Prefabs/RadioButton.tscn" id="3_0vqcf"]
+[ext_resource type="PackedScene" uid="uid://dcn0kgp7tkcd5" path="res://Assets/Scenes/dialogue_ui.tscn" id="4_0vqcf"]
 [ext_resource type="Shader" uid="uid://mqimbpyhdlxg" path="res://Assets/Materials/crt_shader.gdshader" id="4_52q2j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gdnf1"]
@@ -30,7 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+color = Color(0.06469653, 0.064696535, 0.0646965, 1)
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1532277606]
 layout_mode = 1
@@ -72,11 +72,10 @@ buttonprefab = ExtResource("3_0vqcf")
 [node name="VBoxContainer2" type="VBoxContainer" parent="ReferenceRect/HBoxContainer" unique_id=593510794]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 17
 
-[node name="TextureRect" type="TextureRect" parent="ReferenceRect/HBoxContainer/VBoxContainer2" unique_id=955551381]
+[node name="DialogueUI" parent="ReferenceRect/HBoxContainer/VBoxContainer2" unique_id=1914786317 instance=ExtResource("4_0vqcf")]
 layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("1_6sfj6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ReferenceRect/HBoxContainer/VBoxContainer2" unique_id=1970668919]
 custom_minimum_size = Vector2(0, 250)
