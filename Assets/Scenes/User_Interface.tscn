@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bynbgeaseab3v"]
 
-[ext_resource type="Script" uid="uid://cooy5weh73xqc" path="res://Assets/Scenes/user_interface.gd" id="1_iwd7j"]
-[ext_resource type="VideoStream" uid="uid://d10hbahtwwxng" path="res://Assets/MainMenu/openscreen.ogv" id="1_jra2c"]
-[ext_resource type="Texture2D" uid="uid://bj4mq4f4jigh3" path="res://Assets/MainMenu/Screenshot 2026-12-05 at 6.44.24 PM.png" id="2_ob5tc"]
+[ext_resource type="Script" uid="uid://cooy5weh73xqc" path="res://Assets/Scenes/user_interface.gd" id="1_qkvsr"]
+[ext_resource type="VideoStream" uid="uid://d10hbahtwwxng" path="res://Assets/MainMenu/openscreen.ogv" id="2_402ey"]
+[ext_resource type="Texture2D" uid="uid://bj4mq4f4jigh3" path="res://Assets/MainMenu/Screenshot 2026-12-05 at 6.44.24 PM.png" id="3_sp7pl"]
+[ext_resource type="AudioStream" uid="uid://jv7ajwi5lu86" path="res://Assets/Music/BackgroundMusic/menuMusic.mp3" id="4_p6hbn"]
+[ext_resource type="AudioStream" uid="uid://37fsfhjxroga" path="res://Assets/Music/Sound Effects/onAndoff.mp3" id="5_o52mf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1or2"]
 draw_center = false
@@ -50,13 +52,14 @@ border_width_bottom = 3
 border_color = Color(0.39607844, 0.6, 0.18039216, 1)
 
 [node name="MainMenu" type="Control" unique_id=761975743]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_iwd7j")
+script = ExtResource("1_qkvsr")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2111474211]
 layout_mode = 1
@@ -65,7 +68,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("1_jra2c")
+stream = ExtResource("2_402ey")
+volume_db = -80.0
 autoplay = true
 expand = true
 loop = true
@@ -78,7 +82,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_ob5tc")
+texture = ExtResource("3_sp7pl")
 expand_mode = 1
 
 [node name="Quit" type="Button" parent="." unique_id=365506140]
@@ -136,5 +140,13 @@ offset_right = 424.36
 offset_bottom = 84.51996
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ob5tc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bj8qy")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1022150587]
+stream = ExtResource("4_p6hbn")
+volume_db = -10.0
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="." unique_id=846340283]
+stream = ExtResource("5_o52mf")
+volume_db = -5.0
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
