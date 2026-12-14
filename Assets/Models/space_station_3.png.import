@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0r7afnfeudnr"
+uid="uid://d0a2wa1jn83iy"
 path.s3tc="res://.godot/imported/space_station_3.png-ce971b49662d4e6d7dff894e1689014d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "7d6b3a3efb96aaf730658097d952acbb"
 }
 
 [deps]

@@ -17,8 +17,9 @@ func _ready() -> void:
 	world.positions_updated.connect(visuals.update_visual_positions)
 	world.loadthemap.connect(visuals.loadtheboat)
 	world.the_ship_is_here.connect(visuals.update_pos)
+	world.collect.connect(visuals.collect_artifact)
 	
-	visuals.collect_artifact.connect(world.remove_object)
+	#visuals.collect_artifact.connect(world.remove_object)
 	world.loaded()
 	world.position = Vector3(0, -100, 0)
 	world.hide()
