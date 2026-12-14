@@ -5,7 +5,7 @@ signal object_exited_range(id: String)
 signal positions_updated(relative_positions: Dictionary)
 signal loadthemap(mapstuff: Array)
 signal the_ship_is_here(pos: Vector2)
-
+signal collect(id: int)
 @export var render_distance: float = 500.0
 @export var dummyship: Node3D
 # Simulated objects: { "asteroid_1": { "pos": Vector3(100, 0, -200), "scene": "res://asteroid.tscn" } }
@@ -16,6 +16,7 @@ var ship_velocity: Vector3 = Vector3.ZERO
 var mapdata: Array = []
 
 func _ready() -> void:
+	
 	for child in get_children():
 		var name = child.name
 		if name == "ship":
@@ -25,13 +26,19 @@ func _ready() -> void:
 				print(child.scene)
 				var data = {"pos": child.position, "scene": child.scene}
 				world_objects[name] = data
-				var mapd = {"position": Vector2(data.pos.x, data.pos.z), "type": "station", "name": child.signame}
+				var mapd = {"position": Vector2(data.pos.x, data.pos.z), "type": child.type, "name": child.signame}
 				mapdata.append(mapd)
+				if child.type == "artifact":
+					child.get_child(0)._on_body_entered.connect(artifact_collected)
 	
 
 func loaded() -> void:
 	loadthemap.emit(mapdata)
 	
+func artifact_collected(_body: Node3D) -> void:
+	remove_object(_body.name)
+	collect.emit()
+
 func _physics_process(delta: float) -> void:
 	# 1. Move the dummy ship in world space
 	dummy_ship_pos = dummyship.position

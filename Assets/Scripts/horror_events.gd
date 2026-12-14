@@ -466,7 +466,11 @@ func _process(delta: float) -> void:
 
 var test_count = 0
 
-func _input(event: InputEvent) -> void:
+func collected() -> void:
+	test_count += 1
+	$"../MissionUI".update_progress(test_count)
+	trigger_event(test_count)
+'func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.pressed and not event.echo:
 			if event.keycode == KEY_K:
@@ -475,7 +479,7 @@ func _input(event: InputEvent) -> void:
 					$"../MissionUI".update_progress(test_count)
 					trigger_event(test_count)
 					
-#These are not seperate events just helpers for them
+#These are not seperate events just helpers for them'
 func ambient_flickering() -> void:
 	var light = $"../spacecraft/OmniLight3D"
 
