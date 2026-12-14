@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dcn0kgp7tkcd5"]
+
+[ext_resource type="Script" uid="uid://cv48wrjixrame" path="res://Assets/Scenes/dialogue_ui.gd" id="1_lgvoj"]
+
+[node name="DialogueUI" type="Control" unique_id=1770574077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lgvoj")
+
+[node name="Panel" type="Panel" parent="." unique_id=1533173470]
+layout_mode = 0
+offset_right = 1923.0
+offset_bottom = 1079.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1384170753]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 580.0
+offset_right = 1924.0
+offset_bottom = 1074.0
+
+[node name="SpeakerLabel" type="Label" parent="Panel/VBoxContainer" unique_id=361087575]
+layout_mode = 2
+text = "Hello
+"
+
+[node name="DialogueLabel" type="Label" parent="Panel/VBoxContainer" unique_id=111717534]
+layout_mode = 2
+text = "Hello
+"
+autowrap_mode = 2
+
+[node name="Choices" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=80444944]
+layout_mode = 2
