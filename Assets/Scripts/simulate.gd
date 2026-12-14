@@ -1,6 +1,6 @@
 extends Node3D
 
-signal collect_artifact(id: String)
+
 signal localpos(pos: Vector2)
 signal loadposition(id: String, position: Vector2)
 signal load_radio(world: Dictionary)
@@ -8,7 +8,7 @@ signal load_radio(world: Dictionary)
 var spawned_visuals: Dictionary = {}
 var mapscene
 var radioscene
-
+var events
 
 @export var stationpath: String
 @export var signalpath: String
@@ -18,6 +18,7 @@ func _ready() -> void:
 	#radioscene = get_child(-1).get_child(0)
 	mapscene = $SubViewport/MapUi
 	radioscene = $SubViewport2/Radio
+	events = $HorrorEvents
 	localpos.connect(mapscene.updateship)
 	localpos.connect(radioscene.update_distances)
 	loadposition.connect(mapscene.loadpositions)
@@ -43,19 +44,22 @@ func update_visual_positions(relative_positions: Dictionary) -> void:
 		if spawned_visuals.has(id):
 			spawned_visuals[id].position = relative_positions[id]
 
-func update_pos(position : Vector2):
-	localpos.emit(position)
+func update_pos(pos : Vector2):
+	localpos.emit(pos)
 
 func loadtheboat(mapdata: Array) -> void:
 	print("loadingtheboat")
 	var dict = {}
 	for sig in mapdata:
-		dict[sig.name] = {"position": sig.position, "enabled": true}
+		dict[sig.name] = {"position": sig.position, "enabled": true, "type": sig.type}
 		if sig.type == "station":
 			loadposition.emit(stationpath, sig.position)
 		elif sig.type == "signal":
 			loadposition.emit(signalpath, sig.position)
 	load_radio.emit(dict)
+
+func collect_artifact() -> void:
+	events.collected()
 
 func _on_learn_pressed() -> void:
 	pass # Replace with function body.
