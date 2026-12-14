@@ -64,7 +64,7 @@
 [ext_resource type="Texture2D" uid="uid://bdk111nwvbilp" path="res://textures/Textures/spaceship_CC-5top_Roughness.1001.png" id="60_lx3bk"]
 [ext_resource type="Texture2D" uid="uid://lfkb45l3aos0" path="res://textures/Textures/spaceship_CC-6inside_Height.1001.png" id="61_vy3iu"]
 [ext_resource type="Texture2D" uid="uid://ba0grnakmree0" path="res://textures/Textures/spaceship_CC-6inside_Normal.1001.png" id="62_oxhqf"]
-[ext_resource type="Script" uid="uid://lja8s1v88c4u" path="res://Assets/Scripts/pause_interaction.gd" id="63_5mpka"]
+[ext_resource type="Script" uid="uid://lja8s1v88c4u" path="res://Assets/Scenes/pause_interaction.gd" id="63_5mpka"]
 [ext_resource type="Texture2D" uid="uid://cxdpj448juhn8" path="res://textures/Textures/spaceship_CC-6Outside_BaseColor.1001.png" id="63_mwcwy"]
 [ext_resource type="Texture2D" uid="uid://7bjyerqp11v2" path="res://textures/Textures/spaceship_CC-6Outside_Height.1001.png" id="64_yyhkt"]
 [ext_resource type="Texture2D" uid="uid://ccudb26smj8sr" path="res://textures/Textures/spaceship_CC-6Outside_Metallic.1001.png" id="65_q3w5f"]
@@ -122,15 +122,15 @@
 [ext_resource type="Texture2D" uid="uid://cqir3p2nu8au2" path="res://textures/Textures/spaceship_Wires_Metallic.1001.png" id="116_qa5uj"]
 [ext_resource type="Texture2D" uid="uid://cjmapgcx8fssu" path="res://textures/Textures/spaceship_Wires_Normal.1001.png" id="117_0it0d"]
 [ext_resource type="Texture2D" uid="uid://cb2pe7xnkisy3" path="res://textures/Textures/spaceship_Wires_Roughness.1001.png" id="118_cidvi"]
-[ext_resource type="Script" uid="uid://dtg12g3rk2paa" path="res://Assets/Scripts/introduction_ui.gd" id="121_0it0d"]
+[ext_resource type="Script" uid="uid://dtg12g3rk2paa" path="res://Assets/Scenes/introduction_ui.gd" id="121_0it0d"]
 [ext_resource type="FontFile" uid="uid://c7go55kot048p" path="res://Assets/MainMenu/BlockCraftMedium-PVLzd.otf" id="121_bpqru"]
 [ext_resource type="Texture2D" uid="uid://bxd7y24ovdga1" path="res://Assets/MainMenu/sound.png" id="122_qa5uj"]
-[ext_resource type="AudioStream" uid="uid://bdofdmm1ygrqh" path="res://Assets/MainMenu/Spacecraft.mp3" id="124_cidvi"]
+[ext_resource type="AudioStream" uid="uid://ded5sr5am5l1g" path="res://Assets/MainMenu/Spacecraft.mp3" id="124_cidvi"]
 [ext_resource type="AudioStream" uid="uid://0pwbsinon0th" path="res://Assets/MainMenu/static.mp3" id="125_ouew5"]
-[ext_resource type="Script" uid="uid://d2ccn8cg3ch1p" path="res://Assets/Scripts/mission_ui.gd" id="127_1ml37"]
+[ext_resource type="Script" uid="uid://d2ccn8cg3ch1p" path="res://Assets/Scenes/mission_ui.gd" id="127_1ml37"]
 [ext_resource type="Script" uid="uid://bqigjeqdstu8l" path="res://Assets/Scripts/horror_events.gd" id="128_pwpb3"]
 [ext_resource type="AudioStream" uid="uid://c6mgyxrbti2kr" path="res://Assets/Music/BackgroundMusic/1557118_FD---Glacial-Downpour.mp3" id="129_4jsdc"]
-[ext_resource type="Script" uid="uid://b178a8e88yhlo" path="res://Assets/Scripts/pause_ui.gd" id="129_cq6j6"]
+[ext_resource type="Script" uid="uid://b178a8e88yhlo" path="res://Assets/Scenes/pause_ui.gd" id="129_cq6j6"]
 [ext_resource type="AudioStream" uid="uid://cxancbrulstgn" path="res://Assets/Music/Sound Effects/knocking.mp3" id="130_y0pwx"]
 [ext_resource type="AudioStream" uid="uid://dpstj6t51idq0" path="res://Assets/Music/Sound Effects/hardKnock.mp3" id="131_vk0x6"]
 [ext_resource type="AudioStream" uid="uid://okhkaw5u5wj0" path="res://Assets/Music/Sound Effects/unknownvoice.mp3" id="132_vu8bs"]
@@ -6275,7 +6275,6 @@ text = "RETURN TO MAIN MENU"
 metadata/_edit_use_anchors_ = true
 
 [node name="BriefingPanel" type="Control" parent="MissionUI" unique_id=1460791799]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -6524,7 +6523,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DialogueBox" type="Panel" parent="MissionUI/UnknownTransmissionPanel" unique_id=1239361273]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.065000005
@@ -6540,7 +6538,6 @@ grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bj8qy")
 
 [node name="TextureRect" type="TextureRect" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1830792618]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.057000004
@@ -6555,7 +6552,6 @@ texture = ExtResource("122_qa5uj")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1937096908]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.019000001
@@ -6592,7 +6588,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ArtifactCount" type="Label" parent="MissionUI/UnknownTransmissionPanel/DialogueBox" unique_id=1420562182]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.85700005
@@ -6936,18 +6931,18 @@ texture = ExtResource("145_dmalv")
 [connection signal="pressed" from="IntroductionUI/IntroPanel/Learn" to="IntroductionUI" method="_on_learn_pressed"]
 [connection signal="pressed" from="IntroductionUI/IntroPanel/Begin" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/LookAroundPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/MapInteractionPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseMapPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/StationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
-[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/CloseStationInfoPanel/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
+[connection signal="pressed" from="IntroductionUI/TutorialUI/SpacecraftNavigation/skipTut" to="IntroductionUI" method="_on_skip_tut_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/skipTut" to="IntroductionUI" method="_on_begin_pressed"]
 [connection signal="pressed" from="IntroductionUI/TutorialUI/TutorialComplete/begin" to="IntroductionUI" method="_on_tutorial_complete_pressed"]
 [connection signal="finished" from="IntroductionUI/AssistantVoice" to="IntroductionUI" method="_on_assistant_voice_finished"]
