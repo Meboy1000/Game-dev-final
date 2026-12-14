@@ -1,8 +1,8 @@
 extends Control
 
-@onready var speaker_label = $Panel/VBoxContainer/SpeakerLabel
-@onready var dialogue_label = $Panel/VBoxContainer/DialogueLabel
-@onready var choices = $Panel/VBoxContainer/Choices
+@onready var speaker_label = $VBoxContainer/SpeakerLabel
+@onready var dialogue_label = $VBoxContainer/DialogueLabel
+@onready var choices = $VBoxContainer/Choices
 
 
 func _ready():
@@ -118,6 +118,7 @@ func show_terminated():
 func add_choice(button_text, action):
 	var button = Button.new()
 	button.text = button_text
+	button.add_theme_font_size_override("font_size", 32)
 	button.pressed.connect(action)
 	choices.add_child(button)
 
