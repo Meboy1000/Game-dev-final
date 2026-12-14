@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blok6lcp2sa6"
+uid="uid://dird7xldoeug1"
 path.s3tc="res://.godot/imported/portable_radio__walkie_talkie_dual_band_4.png-dc0c365810825a7bdeeaff990124980f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "16c44d11cb9d4338f6ca5a3c60e48165"
 }
 
 [deps]
@@ -21,6 +18,7 @@ dest_files=["res://.godot/imported/portable_radio__walkie_talkie_dual_band_4.png
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +27,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
