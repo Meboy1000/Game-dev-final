@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blok6lcp2sa6"
+uid="uid://dird7xldoeug1"
 path.s3tc="res://.godot/imported/portable_radio__walkie_talkie_dual_band_4.png-dc0c365810825a7bdeeaff990124980f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "16c44d11cb9d4338f6ca5a3c60e48165"
 }
 
 [deps]
