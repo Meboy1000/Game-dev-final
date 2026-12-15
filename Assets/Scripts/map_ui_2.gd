@@ -296,12 +296,21 @@ func move_stations():
 	for item in signals:
 		item.id.position = world_to_screen(item.position)
 	
-func loadpositions(id: String, position: Vector2):
+func loadpositions(id: String, position: Vector2, name: String = "none", display: String = ""):
 	print("station loaded")
 	var item_scene: PackedScene = load(id)
 	var item = item_scene.instantiate()
 	item.position = world_to_screen(position)
+	item.get_child(-1).text = display
 	signals.append({"position":position, 
 					"id":item, 
+					"name": name,
 					"enabled":true})
 	add_child(item)
+
+func remove(name: String) -> void:
+	for item in signals:
+		if item.name == name:
+			signals.remove_at(signals.find(item))
+			remove_child(item.id)
+			item.id.queue_free()

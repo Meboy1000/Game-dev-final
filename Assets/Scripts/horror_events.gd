@@ -10,6 +10,8 @@ var internal_presence_active: bool = false
 var shake_active: bool = false
 var vibration_active: bool = false
 
+const DEBUGTOGGLE = true
+
 func trigger_event(count: int) -> void:
 	if count not in [3, 4, 5, 7, 9, 10]:
 		$"../MissionUI".show_artifact_message(count)
@@ -470,7 +472,9 @@ func collected() -> void:
 	test_count += 1
 	$"../MissionUI".update_progress(test_count)
 	trigger_event(test_count)
-'func _input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if not DEBUGTOGGLE:
+		pass
 	if event is InputEventKey:
 		if event.pressed and not event.echo:
 			if event.keycode == KEY_K:

@@ -5,4 +5,4 @@
 [node name="SpaceStation1" type="Node3D" unique_id=1443068929]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1340994213 instance=ExtResource("1_ncjp1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29882324, 0.6487006, -0.23777795)
+transform = Transform3D(40, 0, 0, 0, -39.948647, -2.026221, 0, 2.026221, -39.948647, 0, 30, 0)

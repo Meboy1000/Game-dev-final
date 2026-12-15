@@ -20,12 +20,12 @@ normal_texture = ExtResource("5_o4ohu")
 heightmap_enabled = true
 heightmap_texture = ExtResource("3_kwsnj")
 
-[node name="SpaceHelmet" type="Node2D" unique_id=1669359391]
+[node name="SpaceHelmet" type="Node3D" unique_id=1843127863]
 
 [node name="ScifiSpaceHelmet" parent="." unique_id=602718254 instance=ExtResource("1_iaahl")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.012090564, 0.123907566, 0.025487512)
 
-[node name="ScifiSpaceHelmet" parent="ScifiSpaceHelmet" index="0" unique_id=1671760643]
+[node name="ScifiSpaceHelmet" parent="ScifiSpaceHelmet" index="0" unique_id=1773553389]
 surface_material_override/0 = SubResource("StandardMaterial3D_caof1")
 
 [editable path="ScifiSpaceHelmet"]

@@ -12,6 +12,7 @@ var events
 
 @export var stationpath: String
 @export var signalpath: String
+@export var artifactpath: String
 
 func _ready() -> void:
 	#mapscene = get_child(-2).get_child(0)
@@ -53,12 +54,15 @@ func loadtheboat(mapdata: Array) -> void:
 	for sig in mapdata:
 		dict[sig.name] = {"position": sig.position, "enabled": true, "type": sig.type}
 		if sig.type == "station":
-			loadposition.emit(stationpath, sig.position)
+			loadposition.emit(stationpath, sig.position, sig.name, sig.name)
 		elif sig.type == "signal":
-			loadposition.emit(signalpath, sig.position)
+			loadposition.emit(signalpath, sig.position, sig.name, sig.name)
+		elif sig.type == "artifact":
+			loadposition.emit(artifactpath, sig.position, sig.name)
 	load_radio.emit(dict)
 
-func collect_artifact() -> void:
+func collect_artifact(name: String) -> void:
+	mapscene.remove(name)
 	events.collected()
 
 func _on_learn_pressed() -> void:

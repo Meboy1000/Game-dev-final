@@ -20,11 +20,11 @@ script = ExtResource("1_uq0r1")
 dummyship = NodePath("ship")
 
 [node name="station" type="MeshInstance3D" parent="." unique_id=964498758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.90616, 0, -392.1214)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/Prefabs/signal.tscn"
-signame = "Station A"
+scene = "res://Assets/Scenes/spaceStations/spaceStation3.tscn"
+signame = "Station Alpha"
 type = "station"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="station" unique_id=1733465424]
@@ -33,12 +33,26 @@ type = "station"
 transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
 shape = SubResource("CylinderShape3D_0lgwq")
 
-[node name="station3" type="MeshInstance3D" parent="." unique_id=898311694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.38425, 0, 128.79132)
+[node name="station5" type="MeshInstance3D" parent="." unique_id=175822038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 736.7533, 0, -897.07806)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/Prefabs/signal.tscn"
-signame = "Station B"
+scene = "res://Assets/Scenes/spaceStations/spaceStation2.tscn"
+signame = "Station Zeta"
+type = "station"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="station5" unique_id=1515404222]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="station5/StaticBody3D" unique_id=1512988075]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_0lgwq")
+
+[node name="station3" type="MeshInstance3D" parent="." unique_id=898311694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.6865, 0, 605.65607)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/spaceStations/spaceStation7.tscn"
+signame = "Station Beta"
 type = "station"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="station3" unique_id=48713619]
@@ -48,11 +62,11 @@ transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
 shape = SubResource("CylinderShape3D_0lgwq")
 
 [node name="station2" type="MeshInstance3D" parent="." unique_id=1128309627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12532759, 0, -109.4493)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -349.39957, 0, -683.3359)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/Prefabs/signal.tscn"
-signame = "Station C"
+scene = "res://Assets/Scenes/spaceStations/spaceStation1.tscn"
+signame = "Station Charlie"
 type = "station"
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="station2" unique_id=617726169]
@@ -62,11 +76,11 @@ transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
 shape = SubResource("CylinderShape3D_uq0r1")
 
 [node name="station4" type="MeshInstance3D" parent="." unique_id=669480550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.53813, 0, -512.4767)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -394.31952, 0, 412.10437)
 mesh = SubResource("SphereMesh_qve38")
 script = ExtResource("1_l6tus")
-scene = "res://Assets/Scenes/Prefabs/signal.tscn"
-signame = "Station D"
+scene = "res://Assets/Scenes/spaceStations/spaceStation10.tscn"
+signame = "Station Delta"
 type = "station"
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="station4" unique_id=608788837]
@@ -99,3 +113,138 @@ mesh = SubResource("CapsuleMesh_qve38")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ship" unique_id=657290135]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
 shape = SubResource("CylinderShape3D_dgtjj")
+
+[node name="artifact2" type="MeshInstance3D" parent="." unique_id=511027170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236.32672, 0, -417.13947)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/asteroid2.tscn"
+signame = "artifact 2"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact2" unique_id=27081410]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact2/Area3D" unique_id=1936054479]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact3" type="MeshInstance3D" parent="." unique_id=151948168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -926.8278, 0, -76.43149)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/alienEgg.tscn"
+signame = "artifact 3"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact3" unique_id=370389440]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact3/Area3D" unique_id=490578854]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact4" type="MeshInstance3D" parent="." unique_id=177343800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352.38165, 0, 1024.0226)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/cargoBox.tscn"
+signame = "artifact 4"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact4" unique_id=2102967662]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact4/Area3D" unique_id=81446842]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact5" type="MeshInstance3D" parent="." unique_id=662274942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 900.27124, 0, -695.16174)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/creepy_tentacles.tscn"
+signame = "artifact 5"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact5" unique_id=1808949969]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact5/Area3D" unique_id=236706026]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact6" type="MeshInstance3D" parent="." unique_id=164134318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -458.12073, 0, -1219.989)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/drone.tscn"
+signame = "drone"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact6" unique_id=187435810]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact6/Area3D" unique_id=179051038]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact7" type="MeshInstance3D" parent="." unique_id=939924151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 782.50336, 0, 1443.0531)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/energyCore.tscn"
+signame = "artifact 7"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact7" unique_id=1670159884]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact7/Area3D" unique_id=867727112]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact8" type="MeshInstance3D" parent="." unique_id=1355190990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 295.92685, 0, -1900.1586)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/radio.tscn"
+signame = "artifact 8"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact8" unique_id=1127876410]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact8/Area3D" unique_id=1770675140]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact9" type="MeshInstance3D" parent="." unique_id=87491177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.11765, 0, 1728.5627)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/reactor.tscn"
+signame = "artifact 9"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact9" unique_id=1718372059]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact9/Area3D" unique_id=1235871908]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")
+
+[node name="artifact10" type="MeshInstance3D" parent="." unique_id=294471021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 583.6227, 0, 544.61365)
+mesh = SubResource("SphereMesh_qve38")
+script = ExtResource("1_l6tus")
+scene = "res://Assets/Scenes/artifacts/spaceHelmet.tscn"
+signame = "artifact 10"
+type = "artifact"
+
+[node name="Area3D" type="Area3D" parent="artifact10" unique_id=1577778613]
+script = ExtResource("3_uq0r1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="artifact10/Area3D" unique_id=1079898885]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uq0r1")

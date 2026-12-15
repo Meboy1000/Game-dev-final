@@ -9,3 +9,16 @@ scale = Vector2(0.1, 0.1)
 self_modulate = Color(0, 1, 0, 1)
 z_index = 1
 texture = ExtResource("1_v2kq2")
+
+[node name="Label" type="Label" parent="." unique_id=1199507715]
+anchors_preset = -1
+offset_left = -360.5
+offset_top = 210.0
+offset_right = 370.5
+offset_bottom = 550.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0.99607843, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "WORDS"
+horizontal_alignment = 1

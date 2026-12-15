@@ -5,7 +5,7 @@ signal object_exited_range(id: String)
 signal positions_updated(relative_positions: Dictionary)
 signal loadthemap(mapstuff: Array)
 signal the_ship_is_here(pos: Vector2)
-signal collect(id: int)
+signal collect(id: String)
 @export var render_distance: float = 500.0
 @export var dummyship: Node3D
 # Simulated objects: { "asteroid_1": { "pos": Vector3(100, 0, -200), "scene": "res://asteroid.tscn" } }
@@ -37,7 +37,7 @@ func loaded() -> void:
 	
 func artifact_collected(_body: Node3D) -> void:
 	remove_object(_body.name)
-	collect.emit()
+	collect.emit(_body.signame)
 
 func _physics_process(delta: float) -> void:
 	# 1. Move the dummy ship in world space
