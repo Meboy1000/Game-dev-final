@@ -20,6 +20,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -73.5
+offset_right = 176.0
+offset_bottom = 73.5
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -27,11 +31,13 @@ alignment = 1
 [node name="SpeakerLabel" type="Label" parent="VBoxContainer" unique_id=66460297]
 layout_mode = 2
 size_flags_horizontal = 17
-theme_override_font_sizes/font_size = 62
+theme_override_font_sizes/font_size = 48
+autowrap_mode = 3
 
 [node name="DialogueLabel" type="Label" parent="VBoxContainer" unique_id=1835831276]
 layout_mode = 2
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
 
 [node name="Choices" type="VBoxContainer" parent="VBoxContainer" unique_id=1707820758]
 layout_mode = 2
