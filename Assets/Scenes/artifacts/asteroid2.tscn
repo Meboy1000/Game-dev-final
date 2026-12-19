@@ -17,7 +17,7 @@ normal_texture = ExtResource("4_iv3d2")
 [node name="Asteroid2" type="Node3D" unique_id=518962160]
 
 [node name="Asteroid_1e_LOD" parent="." unique_id=1282852573 instance=ExtResource("1_tffjc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27417088, 1.1920929e-07, -0.32439876)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.27417088, 5.349476, -0.32439876)
 
 [node name="Asteroid_1e_LOD0" parent="Asteroid_1e_LOD" index="0" unique_id=1616440265]
 surface_material_override/0 = SubResource("StandardMaterial3D_24mne")

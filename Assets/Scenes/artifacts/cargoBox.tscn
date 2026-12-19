@@ -5,4 +5,4 @@
 [node name="CargoBox" type="Node3D" unique_id=1944902001]
 
 [node name="Sketchfab_Scene" parent="." unique_id=457638012 instance=ExtResource("1_14sbt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.084792495, 0.36553365, -0.05796814)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.084792495, 0.36553365, -0.05796814)

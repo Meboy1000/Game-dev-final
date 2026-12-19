@@ -10,7 +10,7 @@ var internal_presence_active: bool = false
 var shake_active: bool = false
 var vibration_active: bool = false
 
-const DEBUGTOGGLE = true
+const DEBUGTOGGLE = false
 
 func trigger_event(count: int) -> void:
 	if count not in [3, 4, 5, 7, 9, 10]:
